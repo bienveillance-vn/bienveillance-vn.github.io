@@ -287,7 +287,7 @@ const MENU_MOCK = { salon: SALON, thuongthien: THUONGTHIEN, thaiy: THAIY, rizdor
 const I18N = {
     vi: {
         brand: 'Đặt món tại bàn', table: 'Bàn 05', mockNote: 'Mockup giao diện · dữ liệu minh họa',
-        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'Ermitage du Riz d’Or', navMocSa: 'Mộc Sa',
+        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'La Terrassé', navMocSa: 'Mộc Sa',
         tabMenu: 'Thực đơn', tabCart: 'Món đã chọn', tabOrder: 'Đơn của tôi',
         heroExplore: 'Khám phá thực đơn',
         salonKicker: 'ĐẠI NAM THÁI Y VIỆN', salonSubtitle: 'Một chút an nhiên.',
@@ -327,7 +327,7 @@ const I18N = {
     },
     en: {
         brand: 'Order at your table', table: 'Table 05', mockNote: 'UI mockup · sample data',
-        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'Ermitage du Riz d’Or', navMocSa: 'Mộc Sa',
+        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'La Terrassé', navMocSa: 'Mộc Sa',
         tabMenu: 'Menu', tabCart: 'Your selection', tabOrder: 'My order',
         heroExplore: 'Explore the menu',
         salonKicker: 'DAI NAM THAI Y INSTITUTE', salonSubtitle: 'A moment of calm.',
@@ -367,7 +367,7 @@ const I18N = {
     },
     fr: {
         brand: 'Commander à table', table: 'Table 05', mockNote: 'Maquette · données fictives',
-        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'Ermitage du Riz d’Or', navMocSa: 'Mộc Sa',
+        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'La Terrassé', navMocSa: 'Mộc Sa',
         tabMenu: 'Carte', tabCart: 'Sélection', tabOrder: 'Ma commande',
         heroExplore: 'Découvrir la carte',
         salonKicker: 'INSTITUT DAI NAM THAI Y', salonSubtitle: 'Un instant de sérénité.',
@@ -407,7 +407,7 @@ const I18N = {
     },
     ja: {
         brand: 'テーブル注文', table: '05番テーブル', mockNote: 'UIモックアップ · サンプルデータ',
-        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'Ermitage du Riz d’Or', navMocSa: 'Mộc Sa',
+        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'La Terrassé', navMocSa: 'Mộc Sa',
         tabMenu: 'メニュー', tabCart: '選択した料理', tabOrder: '注文履歴',
         heroExplore: 'メニューを見る',
         salonKicker: 'ダイナム・タイイー研究所', salonSubtitle: '静かなひととき。',
@@ -447,7 +447,7 @@ const I18N = {
     },
     zh: {
         brand: '扫码点餐', table: '05号桌', mockNote: '界面原型 · 仅作演示',
-        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'Ermitage du Riz d’Or', navMocSa: 'Mộc Sa',
+        navSalon: 'Salon de Thé', navThuongThien: 'Thượng Thiện', navThaiY: 'Thái Y Đường', navRizdor: 'La Terrassé', navMocSa: 'Mộc Sa',
         tabMenu: '菜单', tabCart: '已选菜品', tabOrder: '我的订单',
         heroExplore: '浏览菜单',
         salonKicker: '大南太医馆', salonSubtitle: '片刻安宁。',
