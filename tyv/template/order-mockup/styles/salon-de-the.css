@@ -1,56 +1,19 @@
-/* ---------------- Salon grid ---------------- */
-.salon-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+/* Ảnh đồ uống nằm trong hộp chi tiết để giữ thẻ cùng bố cục với liệu trình. */
+.drink-view {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-height:42px;
+    padding:0;
+    background:none;
+    border:none;
+    font-size:14px;
+    text-align:left;
 }
-.salon-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform .18s, box-shadow .18s;
-}
-.salon-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(18, 62, 54, .12); }
-.salon-media {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: var(--soft);
-    aspect-ratio: 1.28 / 1;
-    overflow: hidden;
-}
-.salon-media img { position:absolute; top:-39%; left:-34%; width:168%; max-width:none; height:auto; transition: transform .35s; }
-.salon-card:hover .salon-media img { transform: scale(1.045); }
-.image-tag {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: rgba(255, 253, 248, .92);
-    color: var(--accent);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    padding: 5px 9px;
-    border-radius: 999px;
-}
-.zoom-icon {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: rgba(18, 62, 54, .78);
-    color: #fff;
-    font-size: 14px;
-}
+.drink-view::after { content:"↗"; color:var(--accent) }
+.drink-view:hover { text-decoration:underline; text-underline-offset:4px }
+.drink-tag { display:block; color:var(--accent-2); margin-bottom:10px; letter-spacing:.08em }
+
 .illustration {
     width: 100%;
     height: 100%;
@@ -64,39 +27,6 @@
 }
 .illustration svg { width: 84px; height: 84px; }
 .illustration span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-
-.card-category {
-    padding: 14px 16px 0;
-    font-size: 10px;
-    letter-spacing: .14em;
-    color: var(--accent-2);
-    font-weight: 700;
-}
-.salon-card-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 16px 4px;
-}
-.salon-card-head h3 { font-size: 17.5px; line-height: 1.25; font-weight: 600; }
-.salon-card-head .price { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--accent); }
-.salon-card-head .price small { font-size: 10px; font-weight: 500; margin-left: 2px; opacity: .75; }
-.salon-card-bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 4px 16px 16px;
-    margin-top: auto;
-}
-.salon-card-bottom p {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--muted);
-}
-
 
 .theme-salon { --paper:#f6f3ea; --accent-2:#87632c; --muted:#53665e }
 .hero-salon {
@@ -119,9 +49,6 @@
 .hero-salon .feature-caption { display:flex; align-items:center; gap:14px; padding:21px 0 0 }
 .hero-salon .feature-name { margin-right:auto }
 .hero-salon .feature-arrow { width:32px; height:32px }
-.salon-card { box-shadow:none }
-.salon-card-head { flex-wrap:wrap }
-.salon-card-head .price small { display:none }
 
 .theme-salon .dialog-photo:has(>img) { container-type:size }
 .theme-salon .dialog-photo > img { inset:auto; left:50%; top:50%; width:168%; width:max(168cqw,178cqh); max-width:none; height:auto; transform:translate(-50%,-59%) }

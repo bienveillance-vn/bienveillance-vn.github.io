@@ -5,7 +5,7 @@ const BRANDS = {
     salon:       { property: 'Đại Nam Thái Y Viện', title: 'Salon de Thé', featured: ['tea-five'] },
     thuongthien: { property: 'Đại Nam Thái Y Viện', title: 'Thượng Thiện', featured: ['dish-20'] },
     thaiy:       { property: 'Đại Nam Thái Y Viện', title: 'Thái Y Đường', featured: ['t-sommeil-1'] },
-    rizdor:      { property: 'Ermitage du Riz d’Or', title: 'La Terrassé', featured: ['hmong-hotpot'] },
+    rizdor:      { property: 'Ermitage du Riz d’Or', title: 'La Terrassé', featured: ['hmong-hotpot', 'grilled-pork'] },
     mocsa:       { property: 'Mã Pì Lèng Hillstay', title: 'Mộc Sa', featured: ['ms-ga-nuong', 'ms-thit-nuong'] }
 };
 

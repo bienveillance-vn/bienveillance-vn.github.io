@@ -40,7 +40,7 @@
     }
 
     const state = {
-        slide: 0,
+        slide: emptyMap(0),
         lang: 'vi', // Mặc định luôn là tiếng Việt khi mở trang
         group: 'salon',
         sub: emptyMap('menu'),
@@ -151,7 +151,7 @@
 
     function featured(gid) {
         const ids = BRANDS[gid].featured;
-        const index = gid === 'mocsa' ? state.slide : 0;
+        const index = state.slide[gid];
         const item = findItem(gid, ids[index]);
         const choices = item.options || item.sizes;
         const price = choices ? Math.min(...choices.map(opt => opt.price)) : item.price;
@@ -167,13 +167,19 @@
                     <path d="M22 39h31c-1 23-29 23-31 0ZM52 41c12-5 9 10-4 9M22 57h34M36 35c4-8-7-8 1-16M44 34c5-6-5-6 1-12"/>
                 </svg></span></span><span class="feature-caption">${info}</span></button>`;
         }
-        if (gid === 'mocsa') {
+        if (gid === 'mocsa' || gid === 'rizdor') {
+            const photo = gid === 'rizdor' && item.id === 'hmong-hotpot'
+                ? `<img class="rd-hero-photo" src="${asset(MENU_MOCK.rizdor.heroImage)}" alt="">`
+                : restaurantPhoto(gid, item);
+            const kicker = gid === 'mocsa' ? t('mocsaFeaturedLabel') : tx(item.badge) || t('rizdorKicker');
             return `<div class="ms-feature" aria-live="polite">
-                <button ${attrs}>${mocsaPhoto(item)}<span class="feature-caption">
-                    <small>${esc(t('mocsaFeaturedLabel'))}</small>${info}</span></button>
-                <div class="slide-buttons"><button type="button" data-slide="-1" aria-label="${tx(COPY.prev)}">←</button>
-                <span>0${index+1} / 0${ids.length}</span>
-                <button type="button" data-slide="1" aria-label="${tx(COPY.next)}">→</button></div></div>`;
+                <button ${attrs}>${photo}<span class="feature-caption">
+                    <small>${esc(kicker)}</small>${info}</span></button>
+                ${ids.length > 1 ? `<div class="slide-buttons">
+                    <button type="button" data-slide="-1" aria-label="${esc(tx(COPY.prev))}">←</button>
+                    <span>0${index+1} / 0${ids.length}</span>
+                    <button type="button" data-slide="1" aria-label="${esc(tx(COPY.next))}">→</button>
+                </div>` : ''}</div>`;
         }
         return `<button ${attrs}>${info}</button>`;
     }
@@ -183,7 +189,7 @@
     }
 
     function heroHtml(gid) {
-        const g = MENU_MOCK[gid], brand = BRANDS[gid];
+        const brand = BRANDS[gid];
         const logo = brandLogo(gid);
         const property = `<span class="property">${esc(brand.property)}</span>`;
         const title = esc(brand.title);
@@ -205,27 +211,20 @@
                 <div class="hero-actions">${spa ? explore(tx(COPY.treatments)) : explore(tx(COPY.dishes)) + explore(tx(COPY.sets),true)}</div>
                 </div></header>`;
         }
-        if (gid === 'rizdor') {
-            return `<header class="hero hero-rizdor">
-                <div class="rd-sign">${logo}<div><h1>${title}</h1>${property}</div></div>
-                <div class="rd-banner"><div class="rd-scene">
-                    <img src="${asset(g.heroImage)}" alt="">
-                    <div class="rd-scene-copy"><span class="eyebrow">${esc(t('rizdorCaption'))}</span>
-                    <h2>${esc(t('rizdorTitle1'))} <em>${esc(t('rizdorTitleEm'))}</em></h2>
-                    ${explore(t('heroExplore'))}</div></div>
-                    <div class="rd-taste">${ornament}<div class="eyebrow">${esc(t('rizdorStoryEyebrow'))}</div>
-                    <h2>${esc(t('rizdorStoryTitle1'))} <em>${esc(t('rizdorStoryTitle2'))}</em></h2>
-                    <p>${esc(t('rizdorStoryText'))}</p>${feature}</div>
-                </div></header>`;
-        }
+        const terrace = gid === 'rizdor';
         const text = t('mocsaIntro');
         const split = text.search(/[.。]/) + 1;
         const comma = text.search(/[,、，]/) + 1;
-        return `<header class="hero hero-mocsa">
-            <div class="ms-sign">${logo}<h1>${title}</h1>${property}<span class="region">Mèo Vạc</span></div>
-            <div class="ms-banner"><div class="ms-copy"><div class="eyebrow">${esc(t('mocsaKicker'))}</div>
-            <h2>${esc(text.slice(0,comma))} <em>${esc(text.slice(comma,split).trim())}</em></h2>
-            <p class="lead">${esc(text.slice(split).trim())}</p>${explore(t('mocsaExplore'))}</div>${feature}</div>
+        const region = terrace ? 'Hoàng Su Phì' : 'Mèo Vạc';
+        const kicker = terrace ? t('rizdorStoryEyebrow') : t('mocsaKicker');
+        const headline = terrace ? t('rizdorTitle1') : text.slice(0,comma);
+        const emphasis = terrace ? t('rizdorTitleEm') : text.slice(comma,split).trim();
+        const intro = terrace ? t('rizdorStoryText') : text.slice(split).trim();
+        return `<header class="hero hero-mocsa${terrace ? ' hero-rizdor' : ''}">
+            <div class="ms-sign">${logo}<h1>${title}</h1>${property}<span class="region">${region}</span></div>
+            <div class="ms-banner"><div class="ms-copy"><div class="eyebrow">${esc(kicker)}</div>
+            <h2>${esc(headline)} <em>${esc(emphasis)}</em></h2>
+            <p class="lead">${esc(intro)}</p>${explore(t(terrace ? 'heroExplore' : 'mocsaExplore'))}</div>${feature}</div>
             </header>`;
     }
 
@@ -253,15 +252,13 @@
                 <h2>${esc(tx(COPY.heritage))}</h2><p>Đại Nam thực lục · 1810</p></figcaption></figure>`;
         }
         if (gid === 'rizdor') {
-            const g = MENU_MOCK.rizdor;
-            return '<section class="rd-closing">' +
-                '<img src="' + asset(g.closingImage) + '" alt="' + esc(t('navRizdor')) + '" loading="lazy">' +
-                '<div class="rd-closing-copy">' +
-                    '<div class="eyebrow">ERMITAGE DU RIZ D’OR</div>' +
-                    '<h2>' + esc(t('rizdorSub')) + '</h2>' +
-                    '<small>' + esc(t('rizdorNote')) + '</small>' +
-                '</div>' +
-            '</section>';
+            return `<section class="ms-story rd-closing">
+                <div><div class="eyebrow">${esc(t('rizdorCaption'))}</div>
+                <h2>${esc(t('rizdorSub'))}</h2>
+                <p>${esc(t('rizdorStoryTitle1'))} ${esc(t('rizdorStoryTitle2'))}</p>
+                <small>${esc(t('rizdorNote'))}</small></div>
+                <img src="${asset(MENU_MOCK.rizdor.closingImage)}" alt="${esc(BRANDS.rizdor.property)}" loading="lazy">
+            </section>`;
         }
         if (gid === 'mocsa') {
             return '<section class="ms-story">' +
@@ -351,122 +348,55 @@
         return qty ? '<span class="qty-dot">' + qty + '</span>' : '+';
     }
 
-    /* ---------------- 1. Salon ---------------- */
-    function salonListHtml() {
-        const g = MENU_MOCK.salon;
-        const filter = state.filter.salon;
-        const items = g.items.filter(function (m) {
-            return (filter === 'all' || m.category === filter) && (localizedFieldMatch(m.name, 'salon') || localizedFieldMatch(m.desc, 'salon'));
-        });
-        if (!items.length) return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
-        const catOf = function (id) { return catLabel(g.categories.find(function (c) { return c.id === id; }) || { name: id }); };
-        return '<div class="salon-grid">' + items.map(function (m) {
-            const qty = itemQty('salon', m.id);
-            const media = m.image
-                ? '<img src="' + asset(g.imageBase + m.image) + '" alt="' + esc(tx(m.name)) + '" loading="lazy">'
-                : illustrationHtml(m.illustration, tx(m.name));
-            return '<article class="salon-card">' +
-                '<button type="button" class="salon-media" data-detail="' + m.id + '" aria-label="' + esc(t('viewDetail')) + ' ' + esc(tx(m.name)) + '">' +
-                    media +
-                    (m.tag ? '<span class="image-tag">' + esc(tx(m.tag)) + '</span>' : '') +
-                    '<span class="zoom-icon" aria-hidden="true">↗</span>' +
-                '</button>' +
-                '<div class="card-category">' + esc(catOf(m.category).toUpperCase()) + '</div>' +
-                '<div class="salon-card-head"><h3>' + esc(tx(m.name)) + '</h3><span class="price">' + money(m.price) + '<small>VNĐ</small></span></div>' +
-                '<div class="salon-card-bottom"><p>' + esc(tx(m.desc)) + '</p>' +
-                    '<button type="button" class="add-btn" data-add="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                    addBtnInner(qty) + '</button>' +
-                '</div>' +
-            '</article>';
-        }).join('') + '</div>';
+    /* Đại Nam · cùng bố cục thẻ và số nhóm với Thái Y Đường. */
+    function daiNamGroup(index, title, cards, isSet = false) {
+        const number = String(index + 1).padStart(2, '0');
+        return `<section class="therapy-group${isSet ? ' tt-sets' : ''}">
+            <div class="therapy-head"><span class="therapy-num">${number}</span><h3>${esc(title)}</h3></div>
+            <div class="therapy-grid">${cards}</div>
+        </section>`;
     }
 
-    /* ---------------- 2. Thượng Thiện ---------------- */
-    function thuongthienListHtml() {
-        const g = MENU_MOCK.thuongthien;
-        const filter = state.filter.thuongthien;
-        const term = norm(state.search.thuongthien);
-        let html = '';
-
-        const items = g.items.filter(function (m) {
-            return (filter === 'all' || m.category === filter) && localizedFieldMatch(m.name, 'thuongthien');
-        });
-        if (!items.length && filter !== 'all') {
-            return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
-        }
-        html += g.categories.map(function (c) {
-            if (filter !== 'all' && filter !== c.id) return '';
-            const found = items.filter(function (m) { return m.category === c.id; });
-            if (!found.length) return '';
-            return '<section class="tt-group"><h3>' + esc(catLabel(c)) + '</h3>' +
-                '<div class="tt-grid">' + found.map(function (m) {
-                    const qty = itemQty('thuongthien', m.id);
-                    return '<article class="tt-card">' +
-                        '<div class="tt-info"><h4>' + esc(tx(m.name)) + '</h4><small>' + esc(tx(m.unit)) + '</small></div>' +
-                        '<div class="tt-right"><span class="price">' + money(m.price) + '</span>' +
-                        '<button type="button" class="add-btn" data-add="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                        addBtnInner(qty) + '</button></div>' +
-                    '</article>';
-                }).join('') + '</div></section>';
+    function daiNamCard(gid, item) {
+        const name = esc(tx(item.name));
+        const detail = `data-detail="${item.id}" aria-haspopup="dialog" aria-label="${esc(t('viewDetail'))} ${name}"`;
+        const description = item.desc ? `<p>${esc(tx(item.desc))}</p>` : '';
+        const dishes = item.items ? `<ul>${item.items.map(line => `<li>${esc(tx(line))}</li>`).join('')}</ul>` : '';
+        const prices = (item.options || [item]).map((op, i) => {
+            const label = item.options ? optionLabel(op) : item.items ? t('perSet') : tx(item.unit);
+            const action = item.options ? `data-add-opt="${i}" data-id="${item.id}"` : `data-add="${item.id}"`;
+            const qty = item.options ? qtyOf(gid, item.id + '|option' + i) : itemQty(gid, item.id);
+            const addLabel = esc(t('add')) + ' ' + name + (item.options ? ' · ' + esc(label) : '');
+            const left = gid === 'salon'
+                ? `<button type="button" class="drink-view" ${detail}>${esc(t('viewDetail'))}</button>`
+                : `<span>${esc(label)}</span>`;
+            return `<div class="therapy-option">${left}<strong>${money(op.price)}</strong>
+                <button type="button" class="add-btn small" ${action} aria-label="${addLabel}">${addBtnInner(qty)}</button>
+            </div>`;
         }).join('');
+        return `<article class="therapy-card${item.items ? ' set-card' : ''}">
+            <h4>${name}</h4>${description}${dishes}
+            <div class="therapy-options">${prices}</div>
+        </article>`;
+    }
 
-        if (filter === 'all') {
-            const sets = g.sets.filter(function (s) {
-                return !term || norm(tx(s.name) + ' ' + s.items.map(tx).join(' ')).indexOf(term) >= 0;
-            });
-            if (sets.length) {
-                html += '<section class="tt-sets">' +
-                    '<div class="tt-sets-head"><span class="eyebrow">' + esc(t('setMenu')) + '</span></div>' +
-                    '<div class="set-grid">' + sets.map(function (s) {
-                        const qty = itemQty('thuongthien', s.id);
-                        return '<article class="set-card">' +
-                            '<div class="set-top"><h3>' + esc(tx(s.name)) + '</h3>' +
-                                '<div class="price">' + money(s.price) + '<small>' + esc(t('perSet')) + '</small></div></div>' +
-                            '<ul>' + s.items.map(function (line) { return '<li>' + esc(tx(line)) + '</li>'; }).join('') + '</ul>' +
-                            '<button type="button" class="set-add" data-add="' + s.id + '">' + esc(t('choose')) + ' ' + esc(tx(s.name)) +
-                                (qty ? ' · <b>' + qty + '</b>' : '') + '</button>' +
-                        '</article>';
-                    }).join('') + '</div></section>';
-            }
+    function daiNamListHtml(gid) {
+        const g = MENU_MOCK[gid], filter = state.filter[gid];
+        const cards = items => items.map(item => daiNamCard(gid, item)).join('');
+        let html = g.categories.map((category, index) => {
+            if (filter !== 'all' && filter !== category.id) return '';
+            const items = g.items.filter(m => m.category === category.id &&
+                (localizedFieldMatch(m.name, gid) || localizedFieldMatch(m.desc, gid)));
+            return items.length ? daiNamGroup(index, catLabel(category), cards(items)) : '';
+        }).join('');
+        if (g.sets && filter === 'all') {
+            const sets = g.sets.filter(s => matchesSearch(tx(s.name) + ' ' + s.items.map(tx).join(' '), gid));
+            if (sets.length) html += daiNamGroup(g.categories.length, t('setMenu'), cards(sets), true);
         }
-        if (!html) return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
         return html;
     }
 
-    /* ---------------- 3. Thái Y Đường ---------------- */
-    function thaiyListHtml() {
-        const g = MENU_MOCK.thaiy;
-        const filter = state.filter.thaiy;
-        const items = g.items.filter(function (m) {
-            return (filter === 'all' || m.category === filter) && (localizedFieldMatch(m.name, 'thaiy') || localizedFieldMatch(m.desc, 'thaiy'));
-        });
-        if (!items.length) return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
-        return g.categories.map(function (c, idx) {
-            if (filter !== 'all' && filter !== c.id) return '';
-            const found = items.filter(function (m) { return m.category === c.id; });
-            if (!found.length) return '';
-            return '<section class="therapy-group">' +
-                '<div class="therapy-head"><span class="therapy-num">0' + (idx + 1) + '</span><h3>' + esc(catLabel(c)) + '</h3></div>' +
-                '<div class="therapy-grid">' + found.map(function (m) {
-                    return '<article class="therapy-card">' +
-                        '<h4>' + esc(tx(m.name)) + '</h4>' +
-                        '<p>' + esc(tx(m.desc)) + '</p>' +
-                        '<div class="therapy-options">' + (m.options || []).map(function (op, i) {
-                            const key = m.id + '|option' + i;
-                            const qty = qtyOf('thaiy', key);
-                            return '<div class="therapy-option">' +
-                                '<span>' + esc(optionLabel(op)) + '</span>' +
-                                '<strong>' + money(op.price) + '</strong>' +
-                                '<button type="button" class="add-btn small" data-add-opt="' + i + '" data-id="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                                addBtnInner(qty) + '</button>' +
-                            '</div>';
-                        }).join('') + '</div>' +
-                    '</article>';
-                }).join('') + '</div></section>';
-        }).join('');
-    }
-
-    /* ---------------- 4. Riz d'Or Ermitage ---------------- */
+    /* La Terrassé và Mộc Sa · ảnh lấy từ đúng thực đơn của mỗi nhà hàng. */
     function rdPhotoStyle(g, photo) {
         const sheet = g.photoSheet;
         const bgSizeX = (sheet.width / photo.width * 100).toFixed(3);
@@ -477,100 +407,54 @@
             '%;background-position:' + posX + '% ' + posY + '%;';
     }
 
-    function rizdorListHtml() {
-        const g = MENU_MOCK.rizdor;
-        const filter = state.filter.rizdor;
-        const items = g.items.filter(function (m) {
-            let hay = m.name;
-            if (m.badge) hay = Object.assign({}, m.name);
-            let match = localizedFieldMatch(m.name, 'rizdor') || localizedFieldMatch(m.badge, 'rizdor');
-            const cat = g.categories.find(function (c) { return c.id === m.category; });
-            if (cat) match = match || localizedFieldMatch(cat.name, 'rizdor');
-            return (filter === 'all' || m.category === filter) && match;
-        });
-        if (!items.length) return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
-        const catOf = function (id) { return catLabel(g.categories.find(function (c) { return c.id === id; }) || { name: id }); };
-        return '<div class="rd-grid">' + items.map(function (m) {
-            const photo = '<div class="rd-photo" style="' + rdPhotoStyle(g, m.photo) + '" role="img" aria-label="' + esc(tx(m.name)) + '">' +
-                (m.badge ? '<span class="rd-badge">' + esc(tx(m.badge)) + '</span>' : '') + '</div>';
-            let priceHtml = '';
-            if (m.sizes) {
-                priceHtml = '<div class="rd-sizes">' + m.sizes.map(function (s, i) {
-                    const qty = qtyOf('rizdor', m.id + '|size' + i);
-                    return '<div class="rd-size-row">' +
-                        '<span class="rd-size-label">' + esc(tx(s.label)) + '</span>' +
-                        '<strong>' + money(s.price) + '</strong>' +
-                        '<button type="button" class="add-btn small" data-add-size="' + i + '" data-id="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                        addBtnInner(qty) + '</button></div>';
-                }).join('') + '</div>';
-            } else {
-                const qty = itemQty('rizdor', m.id);
-                priceHtml = '<div class="rd-price-row"><span class="price">' + money(m.price) + '</span>' +
-                    '<button type="button" class="add-btn" data-add="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                    addBtnInner(qty) + '</button></div>';
-            }
-            return '<article class="rd-card">' + photo +
-                '<div class="rd-body">' +
-                    '<div class="rd-cat">' + esc(catOf(m.category).toUpperCase()) + '</div>' +
-                    '<h3>' + esc(tx(m.name)) + '</h3>' +
-                    priceHtml +
-                '</div>' +
-            '</article>';
-        }).join('') + '</div>';
+    function restaurantPhoto(gid, item) {
+        if (gid === 'mocsa') return mocsaPhoto(item);
+        return `<span class="rd-photo" style="${rdPhotoStyle(MENU_MOCK[gid], item.photo)}"></span>`;
     }
 
-    /* ---------------- 5. Mộc Sa ---------------- */
-    function mocsaListHtml() {
-        const g = MENU_MOCK.mocsa;
-        const filter = state.filter.mocsa;
-        const items = g.items.filter(function (m) {
-            return (filter === 'all' || m.category === filter) && (localizedFieldMatch(m.name, 'mocsa') || localizedFieldMatch(m.desc, 'mocsa'));
-        });
-        let html = '';
+    function restaurantCard(gid, item) {
+        const name = esc(tx(item.name));
+        const badge = item.badge ? `<span class="rd-badge">${esc(tx(item.badge))}</span>` : '';
+        const prices = item.sizes
+            ? `<div class="ms-sizes">${item.sizes.map((size,i) => {
+                const label = esc(tx(size.label));
+                const qty = qtyOf(gid, item.id + '|size' + i);
+                return `<div class="ms-size-row">
+                    <span class="ms-size-label">${label}</span><strong>${money(size.price)}</strong>
+                    <button type="button" class="add-btn small" data-add-size="${i}" data-id="${item.id}"
+                        aria-label="${esc(t('add'))} ${name} · ${label}">${addBtnInner(qty)}</button>
+                </div>`;
+            }).join('')}</div>`
+            : `<div class="ms-price-row"><span class="price">${money(item.price)}</span>
+                <button type="button" class="add-btn" data-add="${item.id}"
+                    aria-label="${esc(t('add'))} ${name}">${addBtnInner(itemQty(gid, item.id))}</button>
+            </div>`;
+        return `<article class="ms-card">
+            <button type="button" class="ms-picture" data-detail="${item.id}" aria-haspopup="dialog"
+                aria-label="${esc(t('viewDetail'))} ${name}">${restaurantPhoto(gid, item)}${badge}</button>
+            <div class="ms-card-head"><h4>${name}</h4><span class="ms-flame" aria-hidden="true">✦</span></div>
+            ${item.desc ? `<p>${esc(tx(item.desc))}</p>` : ''}
+            ${prices}
+        </article>`;
+    }
 
-        const visible = items;
-        if (!visible.length && !html) return '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
-
-        html += g.categories.map(function (c) {
-            if (filter !== 'all' && filter !== c.id) return '';
-            const found = visible.filter(function (m) { return m.category === c.id; });
-            if (!found.length) return '';
-            return '<section class="ms-group">' +
-                '<h3>' + esc(catLabel(c)) + '</h3>' +
-                '<div class="ms-grid">' + found.map(function (m) {
-                    let optionsHtml = '';
-                    if (m.sizes) {
-                        optionsHtml = '<div class="ms-sizes">' + m.sizes.map(function (s, i) {
-                            const qty = qtyOf('mocsa', m.id + '|size' + i);
-                            return '<div class="ms-size-row">' +
-                                '<span class="ms-size-label">' + esc(tx(s.label)) + '</span>' +
-                                '<strong>' + money(s.price) + '</strong>' +
-                                '<button type="button" class="add-btn small" data-add-size="' + i + '" data-id="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                                addBtnInner(qty) + '</button></div>';
-                        }).join('') + '</div>';
-                    } else {
-                        const qty = itemQty('mocsa', m.id);
-                        optionsHtml = '<div class="ms-price-row"><span class="price">' + money(m.price) + '</span>' +
-                            '<button type="button" class="add-btn" data-add="' + m.id + '" aria-label="' + esc(t('add')) + ' ' + esc(tx(m.name)) + '">' +
-                            addBtnInner(qty) + '</button></div>';
-                    }
-                    return '<article class="ms-card">' +
-                        '<button type="button" class="ms-picture" data-detail="' + m.id + '" aria-label="' + esc(tx(m.name)) + '">' + mocsaPhoto(m) + '</button>' +
-                        '<div class="ms-card-head"><h4>' + esc(tx(m.name)) + '</h4><span class="ms-flame" aria-hidden="true">✦</span></div>' +
-                        '<p>' + esc(tx(m.desc)) + '</p>' +
-                        optionsHtml +
-                    '</article>';
-                }).join('') + '</div></section>';
+    function restaurantListHtml(gid) {
+        const g = MENU_MOCK[gid], filter = state.filter[gid];
+        return g.categories.map(category => {
+            if (filter !== 'all' && filter !== category.id) return '';
+            const byCategory = gid === 'rizdor' && localizedFieldMatch(category.name, gid);
+            const items = g.items.filter(m => m.category === category.id && (byCategory ||
+                localizedFieldMatch(m.name, gid) || localizedFieldMatch(m.desc, gid) || localizedFieldMatch(m.badge, gid)));
+            if (!items.length) return '';
+            return `<section class="ms-group"><h3>${esc(catLabel(category))}</h3>
+                <div class="ms-grid">${items.map(item => restaurantCard(gid, item)).join('')}</div>
+            </section>`;
         }).join('');
-        return html || '<p class="empty">' + esc(t('emptyMenu')) + '</p>';
     }
 
     function menuListHtml(gid) {
-        if (gid === 'salon') return salonListHtml();
-        if (gid === 'thuongthien') return thuongthienListHtml();
-        if (gid === 'thaiy') return thaiyListHtml();
-        if (gid === 'rizdor') return rizdorListHtml();
-        return mocsaListHtml();
+        const html = gid === 'rizdor' || gid === 'mocsa' ? restaurantListHtml(gid) : daiNamListHtml(gid);
+        return html || `<p class="empty">${esc(t('emptyMenu'))}</p>`;
     }
 
     function renderMenuList(gid) {
@@ -774,7 +658,8 @@
                 ${media ? '<div class="dialog-photo">' + media + '</div>' : ''}
                 <div class="dialog-info"><div class="eyebrow">${esc(cat ? catLabel(cat) : g.name)}</div>
                 <h2 id="dialog-title">${esc(tx(item.name))}</h2>
-                <p>${esc(tx(item.desc || item.unit))}</p>
+                ${item.tag ? `<small class="drink-tag">${esc(tx(item.tag))}</small>` : ''}
+                ${item.desc || item.unit ? `<p>${esc(tx(item.desc || item.unit))}</p>` : ''}
                 ${choices ? '<fieldset class="variant-field"><legend>' + esc(legend) + '</legend>' + choices + '</fieldset>' : ''}
                 <div class="dialog-price" aria-live="polite">${money(options[0]?.price || item.price)}</div>
                 <button type="button" class="btn-primary dialog-add" data-dialog-add="${gid}" data-id="${id}">${esc(t('add'))} +</button>
@@ -833,10 +718,11 @@
 
         const slide = e.target.closest('[data-slide]');
         if (slide) {
-            const length = BRANDS.mocsa.featured.length;
-            state.slide = (state.slide + Number(slide.dataset.slide) + length) % length;
+            const gid = slide.closest('.panel').dataset.group;
+            const length = BRANDS[gid].featured.length;
+            state.slide[gid] = (state.slide[gid] + Number(slide.dataset.slide) + length) % length;
             const hero = slide.closest('.hero');
-            $('.ms-feature', hero).outerHTML = featured('mocsa');
+            $('.ms-feature', hero).outerHTML = featured(gid);
             $('[data-slide="' + slide.dataset.slide + '"]', hero).focus({preventScroll:true});
             return;
         }

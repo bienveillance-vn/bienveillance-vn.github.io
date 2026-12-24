@@ -10,7 +10,7 @@
     align-items: center;
     gap: 10px;
 }
-.ms-group h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
+.ms-group h3::before { content: ""; flex-shrink:0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
 .ms-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -56,7 +56,7 @@
 .ms-story p { margin: 0 0 14px; font-size: 14px; line-height: 1.85; color: #5f4a3f; max-width: 860px; }
 .ms-story small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
-.theme-mocsa {
+.theme-rizdor, .theme-mocsa {
     --paper:#fbf8f0; --card:#fffdf8; --ink:#102a31; --accent:#102e33; --accent-2:#b53c30;
     --muted:#505e5f; --soft:#f3ede1; --line:#193c4229; --serif:Lora,"Playfair Display",Georgia,serif;
 }
@@ -78,8 +78,8 @@
 .menu-crop img { position:absolute; left:50%; top:50%; max-width:none; width:430%; width:max(389cqw,395cqh); height:auto; transform:translate(var(--tx),var(--ty)) }
 .ms-feature .menu-crop img { width:475%; width:max(392cqw,465cqh) }
 .ms-feature .featured::after { content:""; position:absolute; width:132px; height:132px; top:0; left:0; background:linear-gradient(135deg,#b53c30 0 15%,#efad40 15% 20%,#1c6b70 20% 27%,#fbf8f0 27% 29%,transparent 29%) }
-.ms-feature .feature-caption { display:grid; align-items:center; gap:6px 14px; grid-template-columns:1fr auto; z-index:1; width:100%; padding:88px 6% 30px; background:linear-gradient(transparent,#081b1cdb 52%,#071a1cec) }
-.ms-feature small { color:#ffcd7e; font-size:11px; letter-spacing:.2em; font-weight:600; grid-column:1/-1 }
+.ms-feature .feature-caption { display:grid; align-items:center; gap:6px 14px; grid-template-columns:minmax(0,1fr) auto; z-index:1; width:100%; padding:88px 6% 30px; background:linear-gradient(transparent,#081b1cdb 52%,#071a1cec) }
+.ms-feature small { text-transform:uppercase; color:#ffcd7e; font-size:11px; letter-spacing:.2em; font-weight:600; grid-column:1/-1 }
 .ms-feature .feature-name { font-size:clamp(25px,2.55vw,36px); grid-column:1 }
 .ms-feature .feature-price { grid-column:1; font-size:15px }
 .ms-feature .feature-arrow { grid-column:2; grid-row:2/4 }

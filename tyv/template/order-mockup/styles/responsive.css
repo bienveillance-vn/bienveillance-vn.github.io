@@ -1,23 +1,20 @@
 /* Sử dụng ngưỡng theo bề rộng nội dung, kể cả khi khách phóng to chữ. */
 @media (max-width:1210px) {
-    .rd-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .hero-salon { padding-inline:1% }
 }
 @media (max-width:990px) {
     :root { --inset:4vw }
-    .ms-grid, .salon-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .ms-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .cart-layout { grid-template-columns:1fr }
     .cart-summary { position:static }
     .search-box { flex:1 1 235px; max-width:100% }
-    .rd-banner { grid-template-columns:minmax(0,1.3fr) minmax(298px,1fr) }
     .hero-salon { gap:5%; grid-template-columns:1.05fr 1fr }
     .hero-salon h1 { font-size:6vw }
     .salon-id { gap:10px; margin-bottom:15px }
     .salon-id .property { font-size:11px; letter-spacing:.12em }
     .salon-id .property-logo { width:50px; height:48px }
-    .ms-banner { grid-template-columns:1fr 1fr; gap:4% }
-    .ms-feature { min-height:348px }
-    .tt-grid { column-gap:24px }
+    .ms-banner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4% }
+    .ms-feature { min-height:320px; min-width:0 }
     .menu-controls { gap:14px }
     .filters { gap:7px }
     .subtab { min-height:54px }
@@ -61,20 +58,10 @@
     .palace .feature-arrow { grid-column:2; grid-row:1/3 }
     .hero-actions { gap:10px }
     .hero-actions .hero-cta { font-size:13px; padding:11px 13px; gap:8px }
-    .tt-grid, .set-grid, .therapy-grid, .heritage, .rd-banner, .rd-closing, .ms-banner { grid-template-columns:minmax(0,1fr) }
-    .rd-sign { padding:12px 0; gap:12px }
-    .rd-sign .property-logo { width:86px; height:41px }
-    .rd-sign h1 { font-size:22px; letter-spacing:.12em }
-    .rd-sign .property { font-size:10px; letter-spacing:.13em }
-    .rd-scene { min-height:292px; padding:25px }
-    .rd-scene h2 { margin:10px 0 20px }
-    .rd-taste { padding:22px 24px }
-    .rd-taste .eyebrow, .rd-taste .ornament { display:none }
-    .rd-taste h2, .rd-taste h2 em { display:inline; font-size:26px }
-    .rd-taste p { margin:10px auto 16px; line-height:1.6 }
-    .rd-taste .featured { padding-top:13px }
-    .rd-closing img { min-height:160px; max-height:270px }
-    .rd-closing-copy { padding:22px }
+    .therapy-grid, .heritage, .ms-banner { grid-template-columns:minmax(0,1fr) }
+    .hero-rizdor .ms-sign .property-logo { width:75px; height:36px }
+    .hero-rizdor .ms-sign h1 { font-size:clamp(21px,5.8vw,26px) }
+    .ms-story.rd-closing { grid-template-columns:1fr }
     .ms-banner { gap:25px; padding:28px 0 }
     .ms-sign { gap:10px; padding:14px 0 }
     .ms-sign h1 { font-size:26px; flex-shrink:0 }
@@ -107,12 +94,14 @@
     .main-tab.active::after { width:100%; height:2px }
 }
 @media(max-width:640px) {
-    .salon-grid, .rd-grid, .ms-grid { grid-template-columns:minmax(0,1fr); gap:20px }
-    .salon-media { aspect-ratio:1.37 }
+    .ms-grid { grid-template-columns:minmax(0,1fr); gap:20px }
     .hero-salon .feature-name { font-size:20px }
     .panel article h3, .panel article h4 { font-size:20px }
-    .panel .tt-card h4 { font-size:18px }
-    .tt-right { gap:8px }
+}
+@media(max-width:480px) {
+    .hero-rizdor .ms-sign { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 14px }
+    .hero-rizdor .ms-sign .property-logo { grid-row:1/3 }
+    .hero-rizdor .ms-sign .property { padding:0; margin:0; border:0 }
 }
 @media(max-width:370px) {
     .topbar { padding:0 8px }
@@ -121,15 +110,12 @@
     .lang-flags { margin:0 }
     .hero-actions { flex-direction:column; align-items:stretch; padding:0 14px }
     .hero-salon .feature-caption { flex-wrap:wrap }
-    .rd-sign .property-logo { width:68px; height:32px }
-    .rd-sign h1 { font-size:19px }
-    .rd-sign .property { font-size:9px }
     .ms-sign .property { margin-left:auto; padding-left:8px; font-size:9px }
     .subtab { padding-inline:3px; font-size:11.5px }
     .filter-chip { padding-inline:10px }
-    .tt-right { flex-direction:column; align-items:flex-end }
-    .therapy-card, .rd-body, .cart-list { padding-inline:12px }
+    .therapy-card, .cart-list { padding-inline:12px }
     .therapy-option { padding:6px 8px; gap:6px }
+    .drink-view { font-size:13px }
 }
 @media(prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }

@@ -54,36 +54,21 @@ img { max-width: 100%; display: block; }
     --line: rgba(114, 43, 49, .18);
     --soft: #efe3d2;
 }
-.theme-thaiy {
-    --paper: #f3e9de;
-    --ink: #3a1a1f;
-    --accent: #5b282e;
-    --accent-2: #b08e5a;
-    --muted: #8a7270;
-    --card: #fbf6ef;
-    --line: rgba(91, 40, 46, .18);
-    --soft: #e9dccd;
+/* Màu của phần thực đơn Đại Nam. Giữ nhận diện riêng ở phần hero. */
+.theme-thaiy,
+:is(.theme-salon, .theme-thuongthien) .subwrap,
+.item-dialog:is(.theme-salon, .theme-thuongthien) {
+    --paper:#f9f6ef;
+    --ink:#3a1a1f;
+    --accent:#5b282e;
+    --accent-2:#856128;
+    --muted:#705856;
+    --card:#fffcf6;
+    --line:rgba(91,40,46,.18);
+    --soft:#e9dccd;
+    color:var(--ink);
 }
-.theme-rizdor {
-    --paper: #f2efe6;
-    --ink: #1f352c;
-    --accent: #243e34;
-    --accent-2: #ab8442;
-    --muted: #6d776f;
-    --card: #fbf9f2;
-    --line: rgba(36, 62, 52, .18);
-    --soft: #e6e1d2;
-}
-.theme-mocsa {
-    --paper: #f3e9dc;
-    --ink: #2b1a12;
-    --accent: #8a4420;
-    --accent-2: #c47a3a;
-    --muted: #8a7669;
-    --card: #fbf3e7;
-    --line: rgba(122, 59, 29, .2);
-    --soft: #ead9c4;
-}
+.panel:is(.theme-salon, .theme-thuongthien) { --paper:#f9f6ef }
 
 .panel h1, .panel h2, .panel h3, .panel h4 { font-family: var(--serif); margin: 0; }
 
@@ -507,8 +492,7 @@ img { max-width: 100%; display: block; }
 }
 body[data-group=thuongthien] { --bar-bg:#65262c; }
 body[data-group=thaiy] { --bar-bg:#50232a; }
-body[data-group=rizdor] { --bar-bg:#243e34; }
-body[data-group=mocsa] { --bar-bg:#102e33; }
+body[data-group=rizdor], body[data-group=mocsa] { --bar-bg:#102e33; }
 button { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 button:focus-visible, .search-box:focus-within { outline:3px solid #b88634; outline-offset:2px; }
 button, input { font:inherit }
@@ -556,7 +540,7 @@ button, input { font:inherit }
 .search-box svg { width:19px; height:19px }
 .panel { line-height:1.55 }
 .subview, .menu-list, .menu-controls, .menu-controls > *, .menu-list article, .menu-list h3, .menu-list h4, .hero > * { min-width:0 }
-.panel article, .set-add, .btn-primary, .btn-ghost, .cart-summary, .cart-list, .order-card, .empty-state, .item-dialog { border-radius:5px }
+.panel article, .btn-primary, .btn-ghost, .cart-summary, .cart-list, .order-card, .empty-state, .item-dialog { border-radius:5px }
 .add-btn, .add-btn.small { width:42px; height:42px; flex:0 0 42px; font-size:22px }
 .qty-ctrl button { width:38px; height:38px }
 .cart-summary { top:calc(var(--nav-height) + 84px) }

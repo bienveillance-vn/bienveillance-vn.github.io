@@ -1,4 +1,4 @@
-/* ---------------- Thái Y Đường list ---------------- */
+/* Thẻ thực đơn dùng chung cho ba tab Đại Nam. */
 .therapy-group { margin-bottom: 30px; }
 .therapy-head {
     display: flex;
@@ -18,7 +18,7 @@
     place-items: center;
     flex-shrink: 0;
 }
-.therapy-head h3 { font-size: 21px; font-weight: 600; color: var(--accent); }
+.therapy-head h3 { font-size: 26px; font-weight: 600; color: var(--accent); }
 .therapy-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -42,11 +42,11 @@
     background: var(--soft);
     font-size: 13px;
 }
-.therapy-option span { flex: 1; color: var(--ink); }
+.therapy-option > span, .drink-view { flex: 1; min-width:0; color: var(--ink); }
 .therapy-option strong { font-size: 13.5px; color: var(--accent); white-space: nowrap; }
 
 
-.theme-thaiy { --paper:#f9f6ef; --card:#fffcf6; --muted:#705856; --accent-2:#856128 }
+
 .hero-thaiy { background:#5b282e; box-shadow:inset 0 0 0 10px #5b282e, inset 0 0 0 11px #b69b6666 }
 .hero-thaiy .rings::before, .hero-thaiy .rings::after { border:1px solid #dac08d52; box-shadow:inset 0 0 0 12px #5b282e,inset 0 0 0 13px #dac08d47; transform:translate(-76%,-50%); background:repeating-radial-gradient(circle, transparent 0 45px,#dabc8c36 46px,transparent 47px) }
 .hero-thaiy .rings::after { transform:translate(76%,-50%) }
@@ -54,6 +54,7 @@
 .hero-thaiy .serif-line { font-size:clamp(27px,2.4vw,38px) }
 .hero-thaiy .hero-cta { background:#f9f6ef }
 .therapy-card { display:flex; flex-direction:column }
+.therapy-card h4 + .therapy-options { padding-top:7px }
 .therapy-options { margin-top:auto }
 .therapy-option, .therapy-option strong { font-size:15px }
 .heritage { margin:42px auto 0; background:#efe7d7; display:grid; grid-template-columns:1fr 1fr; align-items:center }
