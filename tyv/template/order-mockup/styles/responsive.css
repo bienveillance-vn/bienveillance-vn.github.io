@@ -1,0 +1,136 @@
+/* Sử dụng ngưỡng theo bề rộng nội dung, kể cả khi khách phóng to chữ. */
+@media (max-width:1210px) {
+    .rd-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .hero-salon { padding-inline:1% }
+}
+@media (max-width:990px) {
+    :root { --inset:4vw }
+    .ms-grid, .salon-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .cart-layout { grid-template-columns:1fr }
+    .cart-summary { position:static }
+    .search-box { flex:1 1 235px; max-width:100% }
+    .rd-banner { grid-template-columns:minmax(0,1.3fr) minmax(298px,1fr) }
+    .hero-salon { gap:5%; grid-template-columns:1.05fr 1fr }
+    .hero-salon h1 { font-size:6vw }
+    .salon-id { gap:10px; margin-bottom:15px }
+    .salon-id .property { font-size:11px; letter-spacing:.12em }
+    .salon-id .property-logo { width:50px; height:48px }
+    .ms-banner { grid-template-columns:1fr 1fr; gap:4% }
+    .ms-feature { min-height:348px }
+    .tt-grid { column-gap:24px }
+    .menu-controls { gap:14px }
+    .filters { gap:7px }
+    .subtab { min-height:54px }
+}
+@media(max-width:760px) {
+    :root { --nav-height:50px; --inset:clamp(16px,5vw,29px) }
+    .topbar { display:flex; justify-content:space-between; gap:4px; flex-wrap:wrap; font-size:12px; padding:0 12px }
+    .topbar-brand { display:none }
+    .table-chip { border:none; padding-left:0 }
+    .lang-flags { margin-left:-4px }
+    .flag-btn { width:36px }
+    .mock-badge { font-size:10px; letter-spacing:.06em }
+    .main-tabs { justify-content:flex-start; scroll-padding-inline:15px }
+    .main-tab { font-size:14px; padding:0 15px }
+    .main-tab.active::after { width:calc(100% - 24px) }
+    .subtabs { margin-inline:calc(-1 * var(--inset)); padding:0 6px; margin-bottom:18px; gap:0 }
+    .subtab { flex:1 1 auto; min-width:0; min-height:54px; white-space:normal; padding:8px 5px; font-size:clamp(12px,3.4vw,14px); line-height:1.4; gap:4px }
+    .subtab .count-badge { flex-shrink:0; font-size:10px }
+    .menu-controls { flex-direction:column-reverse; align-items:stretch; margin-bottom:20px }
+    .menu-controls .search-box { flex:0 0 auto; min-width:0 }
+    .search-box input { font-size:16px }
+    .filter-chip { padding:7px 12px; font-size:13px; min-height:40px }
+    .hero-salon { grid-template-columns:1fr; gap:32px; padding:24px 0 26px }
+    .salon-intro, .ms-copy { text-align:center }
+    .salon-id, .ms-copy .eyebrow { justify-content:center }
+    .hero-salon h1 { font-size:clamp(40px,11.6vw,65px) }
+    .hero-salon .serif-line { font-size:26px; margin-top:10px }
+    .hero-salon .featured { width:min(92%,354px); padding-right:4% }
+    .tea-portrait { aspect-ratio:1.42 }
+    .hero-salon .feature-caption { gap:8px; padding-top:18px }
+    .feature-name { font-size:21px }
+    .feature-price { font-size:14px }
+    .lead { margin:14px auto 19px; line-height:1.65; font-size:15px }
+    .hero-cta { font-size:14px; min-height:46px; padding:11px 17px; gap:14px }
+    .palace { padding:30px var(--inset) 34px }
+    .rings::before, .rings::after { opacity:.45 }
+    .palace .property { font-size:11px; letter-spacing:.15em }
+    .palace h1 { font-size:clamp(38px,10vw,62px); margin:10px 0 14px }
+    .palace .serif-line { font-size:clamp(22px,5.8vw,30px); line-height:1.3 }
+    .palace .featured { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px }
+    .palace .feature-arrow { grid-column:2; grid-row:1/3 }
+    .hero-actions { gap:10px }
+    .hero-actions .hero-cta { font-size:13px; padding:11px 13px; gap:8px }
+    .tt-grid, .set-grid, .therapy-grid, .heritage, .rd-banner, .rd-closing, .ms-banner { grid-template-columns:minmax(0,1fr) }
+    .rd-sign { padding:12px 0; gap:12px }
+    .rd-sign .property-logo { width:86px; height:41px }
+    .rd-sign h1 { font-size:22px; letter-spacing:.12em }
+    .rd-sign .property { font-size:10px; letter-spacing:.13em }
+    .rd-scene { min-height:292px; padding:25px }
+    .rd-scene h2 { margin:10px 0 20px }
+    .rd-taste { padding:22px 24px }
+    .rd-taste .eyebrow, .rd-taste .ornament { display:none }
+    .rd-taste h2, .rd-taste h2 em { display:inline; font-size:26px }
+    .rd-taste p { margin:10px auto 16px; line-height:1.6 }
+    .rd-taste .featured { padding-top:13px }
+    .rd-closing img { min-height:160px; max-height:270px }
+    .rd-closing-copy { padding:22px }
+    .ms-banner { gap:25px; padding:28px 0 }
+    .ms-sign { gap:10px; padding:14px 0 }
+    .ms-sign h1 { font-size:26px; flex-shrink:0 }
+    .ms-sign .property-logo { width:36px; height:36px }
+    .ms-sign .property { font-size:10px; letter-spacing:.12em; padding-left:12px }
+    .ms-sign .region { display:none }
+    .ms-copy h2 { font-size:clamp(37px,9.8vw,56px) }
+    .ms-copy .eyebrow { font-size:11px; margin-bottom:13px }
+    .ms-copy .eyebrow::before { display:none }
+    .ms-feature { min-height:280px; aspect-ratio:1.32 }
+    .slide-buttons { top:12px; right:12px }
+    .ms-feature .feature-caption { padding-bottom:20px }
+    .ms-story { padding:22px }
+    .cart-row, .order-row { grid-template-columns:minmax(0,1fr) auto; gap:8px }
+    .cart-line-total, .order-line-total { grid-column:1/-1; text-align:right; min-width:0; padding-top:2px }
+    .order-head { flex-wrap:wrap; gap:10px }
+    .order-card, .cart-summary { padding:16px }
+    .dialog-layout { grid-template-columns:minmax(0,1fr) }
+    .dialog-photo { min-height:0; height:min(32vh,240px) }
+    .dialog-photo .rd-photo { height:100%; aspect-ratio:auto }
+    .dialog-info { padding:22px }
+    .compact .dialog-info { padding-top:38px }
+}
+@media(max-width:710px) {
+    :root { --nav-height:86px }
+    .main-tabs { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:1fr 1fr; overflow:visible }
+    .main-tab { grid-column:span 2; padding:0 3px; font-size:clamp(12px,3.4vw,14px); white-space:normal; line-height:1.25 }
+    .main-tab:nth-child(n+4) { grid-column:span 3; border-top:1px solid #ece9e0 }
+    .main-tab.active { background:color-mix(in srgb, var(--bar-bg) 6%, transparent) }
+    .main-tab.active::after { width:100%; height:2px }
+}
+@media(max-width:640px) {
+    .salon-grid, .rd-grid, .ms-grid { grid-template-columns:minmax(0,1fr); gap:20px }
+    .salon-media { aspect-ratio:1.37 }
+    .hero-salon .feature-name { font-size:20px }
+    .panel article h3, .panel article h4 { font-size:20px }
+    .panel .tt-card h4 { font-size:18px }
+    .tt-right { gap:8px }
+}
+@media(max-width:370px) {
+    .topbar { padding:0 8px }
+    .flag-btn { width:32px }
+    .flag-btn svg { width:21px; height:14px }
+    .lang-flags { margin:0 }
+    .hero-actions { flex-direction:column; align-items:stretch; padding:0 14px }
+    .hero-salon .feature-caption { flex-wrap:wrap }
+    .rd-sign .property-logo { width:68px; height:32px }
+    .rd-sign h1 { font-size:19px }
+    .rd-sign .property { font-size:9px }
+    .ms-sign .property { margin-left:auto; padding-left:8px; font-size:9px }
+    .subtab { padding-inline:3px; font-size:11.5px }
+    .filter-chip { padding-inline:10px }
+    .tt-right { flex-direction:column; align-items:flex-end }
+    .therapy-card, .rd-body, .cart-list { padding-inline:12px }
+    .therapy-option { padding:6px 8px; gap:6px }
+}
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
+}

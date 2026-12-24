@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123e36">
+    <title>Bienveillance · Order QR</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/salon-de-the.css">
+    <link rel="stylesheet" href="styles/thuong-thien.css">
+    <link rel="stylesheet" href="styles/thai-y-duong.css">
+    <link rel="stylesheet" href="styles/la-terrasse.css">
+    <link rel="stylesheet" href="styles/moc-sa.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <script src="scripts/assets.js" defer></script>
+    <script src="scripts/menu-data.js" defer></script>
+    <script src="scripts/brands.js" defer></script>
+    <script src="scripts/order.js" defer></script>
+</head>
+<body data-group="salon">
+    <header class="topbar">
+        <div class="lang-flags" id="lang-flags" role="group" aria-label="Language"></div>
+        <div class="topbar-middle">
+            <span class="topbar-brand" id="topbar-brand">Đặt món tại bàn</span>
+            <span class="table-chip" id="table-chip">Bàn 05</span>
+        </div>
+        <div class="mock-badge" id="mock-badge"></div>
+    </header>
+
+    <nav class="main-tabs" id="main-tabs" role="tablist" aria-label="Menu"></nav>
+
+    <main id="panels"></main>
+
+    <dialog id="item-dialog" class="item-dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

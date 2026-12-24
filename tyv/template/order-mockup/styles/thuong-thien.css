@@ -1,0 +1,122 @@
+/* ---------------- Thượng Thiện list ---------------- */
+.tt-group { margin-bottom: 30px; }
+.tt-group h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.tt-group h3::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent-2);
+}
+.tt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.tt-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s;
+}
+.tt-card:hover { border-color: var(--accent-2); box-shadow: 0 8px 18px rgba(114, 43, 49, .08); }
+.tt-info h4 { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 3px; }
+.tt-info small { font-size: 12px; color: var(--muted); }
+.tt-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.tt-right .price { font-size: 14.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+.tt-sets { margin-top: 8px; padding-top: 26px; border-top: 1px dashed var(--line); }
+.tt-sets-head { margin-bottom: 16px; }
+.set-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.set-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 0 rgba(114, 43, 49, .05);
+}
+.set-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 10px;
+}
+.set-top h3 { font-size: 21px; color: var(--accent); }
+.set-top .price { font-size: 15px; font-weight: 700; color: var(--accent); text-align: right; }
+.set-top .price small { display: block; font-weight: 500; font-size: 10.5px; color: var(--muted); }
+.set-card ul {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #6c5350;
+    flex: 1;
+}
+.set-add {
+    align-self: flex-start;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .15s, color .15s;
+}
+.set-add:hover { background: var(--accent); color: #fff; }
+
+
+.theme-thuongthien { --paper:#fbf8f0; --accent-2:#925525; --muted:#705950 }
+.palace {
+    background:#722b31; color:#fff8e5; text-align:center;
+    position:relative; isolation:isolate; overflow:hidden; padding:34px var(--inset) 40px;
+}
+.rings { position:absolute; inset:0; overflow:clip; z-index:-1 }
+.rings::before, .rings::after {
+    content:""; width:clamp(460px,58vw,960px); aspect-ratio:1;
+    border-radius:50%; position:absolute; z-index:-1; top:50%; left:0; transform:translate(-70%,-50%);
+    border:1px solid #eed28c47; box-shadow:0 0 0 7px #722b31,0 0 0 8px #eed28c33,0 0 0 30px #722b31,0 0 0 31px #eed28c30;
+    background:repeating-radial-gradient(circle,transparent 0 28px,#e7c27921 29px,transparent 30px);
+}
+.rings::after { left:auto; right:0; transform:translate(70%,-50%) }
+.palace-inner { max-width:850px; margin:auto }
+.palace .property-logo { margin:0 auto 10px }
+.palace .property { color:#f0d59d; letter-spacing:.24em }
+.palace h1 { font-size:clamp(54px,6.25vw,90px); margin:10px 0 12px }
+.palace .serif-line { color:#f3d7a4; font-family:var(--serif); font-style:italic; font-size:clamp(24px,2.15vw,34px); margin:0 }
+.palace .ornament { margin:22px 0 15px }
+.palace .featured { margin:auto; justify-content:center; min-height:44px }
+.palace .feature-price { color:#ffe2a5 }
+.palace .feature-arrow { color:#e9c483; width:34px; height:34px }
+.hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px }
+.palace .hero-cta { background:#f3dfb6; color:var(--accent) }
+.palace .hero-cta[data-sets] { background:transparent; border:1px solid #f3dfb6; color:#fff6df }
+.tt-grid { column-gap:36px; row-gap:0 }
+.tt-grid .tt-card { background:none; border:0; border-bottom:1px solid var(--line); padding:17px 0; border-radius:0 }
+.tt-card:hover { box-shadow:none }
+.tt-sets { scroll-margin-top:calc(var(--nav-height) + 65px) }
+.set-top { flex-wrap:wrap }
+.tt-group h3, .therapy-head h3 { font-size:26px }
