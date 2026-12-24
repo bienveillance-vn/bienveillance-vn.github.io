@@ -11,6 +11,8 @@ Khi chỉnh sửa, mở **index.html** để xem trực tiếp từ thư mục. 
 3. Điều chỉnh bố cục cho desktop, tablet và điện thoại. Màn hình hẹp hiển thị đủ năm tab trên hai hàng.
 4. Đóng gói tài nguyên ngoại tuyến. Đối chiếu hai bản và thử các bước từ tìm món đến gọi thanh toán mô phỏng.
 
+Ba tab Đại Nam dùng mẫu thẻ đánh số của Thái Y Đường. La Terrassé và Mộc Sa dùng chung phần giới thiệu, thanh chuyển món nổi bật và lưới ảnh theo nhóm.
+
 ## Bảng đối chiếu
 
 | Tab | ID nhóm | Cơ sở | Menu tham chiếu | Mục nổi bật |
@@ -18,7 +20,7 @@ Khi chỉnh sửa, mở **index.html** để xem trực tiếp từ thư mục. 
 | 1 | salon | Đại Nam Thái Y Viện | [Salon de Thé](https://salon-de-the-dai-nam.dinhngoc-kmai.chatgpt.site/) | Trà Ngũ Phúc |
 | 2 | thuongthien | Đại Nam Thái Y Viện | [Thượng Thiện](https://dai-nam-thuong-thien-menu.dinhngoc-kmai.chatgpt.site/) | Cơm ngũ sắc Thượng Thiện |
 | 3 | thaiy | Đại Nam Thái Y Viện | [Thái Y Đường](https://dai-nam-thai-y-duong-menu-tri-lieu.dinhngoc-kmai.chatgpt.site/) | Trị liệu đầu dưỡng sinh |
-| 4 | rizdor | Ermitage du Riz d’Or | [La Terrassé](https://rizdor-ermitage-menu.dinhngoc-kmai.chatgpt.site/) | Lẩu Gà H’Mông |
+| 4 | rizdor | Ermitage du Riz d’Or | [La Terrassé](https://rizdor-ermitage-menu.dinhngoc-kmai.chatgpt.site/) | Lẩu Gà H’Mông và thịt lợn nướng mắc khén |
 | 5 | mocsa | Mã Pì Lèng Hillstay | [Mộc Sa](https://moc-sa-menu.dinhngoc-kmai.chatgpt.site/) | Gà đen nướng và thịt lợn nướng mắc khén |
 
 Các mục nổi bật là lựa chọn ban đầu từ dữ liệu mẫu. Thay ID trong danh sách featured ở scripts/brands.js để đổi món. Giá lấy trực tiếp từ dữ liệu tương ứng.
@@ -38,7 +40,7 @@ Ba menu Đại Nam dùng chung logo. La Terrassé dùng biểu trưng ruộng b�
 | styles/salon-de-the.css, thuong-thien.css, thai-y-duong.css, la-terrasse.css, moc-sa.css | Giao diện từng menu |
 | tools/build-offline.py | Đóng gói lại bản độc lập với Python 3 |
 
-Thay đổi mã nguồn trong thư mục rồi chạy lệnh sau từ thư mục 0_MENU để cập nhật bản một tệp. Lệnh ghi lại Order-QR-Offline.html nên mọi điều chỉnh cần được lưu ở mã nguồn trước.
+Thay đổi mã nguồn trong thư mục rồi chạy lệnh sau từ thư mục chứa index.html để cập nhật bản một tệp. Lệnh ghi lại Order-QR-Offline.html nên mọi điều chỉnh cần được lưu ở mã nguồn trước.
 
 ```sh
 python3 tools/build-offline.py
