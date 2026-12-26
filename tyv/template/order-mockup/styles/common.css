@@ -454,7 +454,7 @@ img { max-width: 100%; display: block; }
     --outer:min(1280px, 100% - var(--inset) * 2);
     --bar-bg:#b2292d;
 }
-body[data-group=rizdor], body[data-group=mocsa] { --bar-bg:#102e33; }
+body[data-group=rizdor] { --bar-bg:#102e33; }
 button { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 button:focus-visible, .search-box:focus-within { outline:3px solid #b88634; outline-offset:2px; }
 button, input { font:inherit }

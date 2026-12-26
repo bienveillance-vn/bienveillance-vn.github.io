@@ -217,20 +217,36 @@
                 </div>
             </header>`;
         }
-        const terrace = gid === 'rizdor';
-        const text = t('mocsaIntro');
-        const split = text.search(/[.。]/) + 1;
-        const comma = text.search(/[,、，]/) + 1;
-        const region = terrace ? 'Hoàng Su Phì' : 'Mèo Vạc';
-        const kicker = terrace ? t('rizdorStoryEyebrow') : t('mocsaKicker');
-        const headline = terrace ? t('rizdorTitle1') : text.slice(0,comma);
-        const emphasis = terrace ? t('rizdorTitleEm') : text.slice(comma,split).trim();
-        const intro = terrace ? t('rizdorStoryText') : text.slice(split).trim();
-        return `<header class="hero hero-mocsa${terrace ? ' hero-rizdor' : ''}">
-            <div class="ms-sign">${logo}<h1>${title}</h1>${property}<span class="region">${region}</span></div>
-            <div class="ms-banner"><div class="ms-copy"><div class="eyebrow">${esc(kicker)}</div>
-            <h2>${esc(headline)} <em>${esc(emphasis)}</em></h2>
-            <p class="lead">${esc(intro)}</p>${explore(t(terrace ? 'heroExplore' : 'mocsaExplore'))}</div>${feature}</div>
+        if (gid === 'mocsa') {
+            const intro = t('mocsaIntro');
+            const stop = intro.search(/[.。]/) + 1;
+            return `<header class="hero hillstay">
+                <div class="dn-identity hillstay-sign">
+                    <img class="dn-parent" src="${asset(ASSETS.daiNam + 'bienveillance.png')}" alt="Bienveillance">
+                    <span class="dn-branch" aria-hidden="true"></span>
+                    <div class="hillstay-property">${logo}
+                        <span aria-hidden="true">Mã Pì Lèng<small>Hillstay</small></span>
+                    </div>
+                </div>
+                <div class="hillstay-cover">
+                    <div class="ms-banner">
+                        <div class="ms-copy">
+                            <div class="eyebrow">${esc(t('mocsaKicker'))} <i aria-hidden="true"></i> Mèo Vạc</div>
+                            <h1>${title}</h1>
+                            <p class="hillstay-slogan">${esc(intro.slice(0,stop))}</p>
+                            <p class="lead">${esc(intro.slice(stop).trim())}</p>
+                            ${explore(t('mocsaExplore'))}
+                        </div>
+                        ${feature}
+                    </div>
+                </div>
+            </header>`;
+        }
+        return `<header class="hero hero-mocsa hero-rizdor">
+            <div class="ms-sign">${logo}<h1>${title}</h1>${property}<span class="region">Hoàng Su Phì</span></div>
+            <div class="ms-banner"><div class="ms-copy"><div class="eyebrow">${esc(t('rizdorStoryEyebrow'))}</div>
+            <h2>${esc(t('rizdorTitle1'))} <em>${esc(t('rizdorTitleEm'))}</em></h2>
+            <p class="lead">${esc(t('rizdorStoryText'))}</p>${explore(t('heroExplore'))}</div>${feature}</div>
             </header>`;
     }
 

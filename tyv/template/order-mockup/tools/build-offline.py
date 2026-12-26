@@ -42,6 +42,7 @@ const asset = (() => {
 })();
 """ % json.dumps(images,separators=(',',':'))
     html = (ROOT/'index.html').read_text(encoding='utf8')
+    html = re.sub(r'(\.(?:css|js))\?v=[\w.-]+(?=")', r'\1', html)
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">',stylesheet,html)
     script = r'<script src="([^"]+)" defer></script>'
     scripts = [loader if name=='scripts/assets.js' else (ROOT/name).read_text(encoding='utf8')
