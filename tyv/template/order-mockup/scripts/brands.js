@@ -10,6 +10,11 @@ const BRANDS = {
 };
 
 const COPY = {
+    restaurant: L('Nhà hàng','Restaurant','Restaurant','レストラン','餐厅'),
+    special: L('Món đặc sắc','Signature dish','Plat signature','おすすめ料理','招牌菜'),
+    tea: L('Trà Viện','Tea room','Salon de thé','茶室','茶室'),
+    teaSpecial: L('Trà đặc sắc','Signature tea','Thé signature','おすすめのお茶','招牌茶'),
+    treatmentSpecial: L('Liệu trình nổi bật','Featured treatment','Soin signature','おすすめの施術','推荐理疗'),
     demo: L('Bản mẫu','Demo','Démo','デモ','演示'),
     from: L('Từ','From','Dès','最低','起价'),
     therapy: L('Menu trị liệu','Therapy menu','Carte des soins','施術メニュー','理疗菜单'),

@@ -131,6 +131,7 @@
                 '<span class="main-tab-name">' + esc(t(g.navKey)) + '</span></button>';
         }).join('');
         document.body.setAttribute('data-group', state.group);
+        $('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--bar-bg').trim();
         const bar = $('#main-tabs'), tab = $('.main-tab.active',bar);
         bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth)/2;
         document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
@@ -157,16 +158,9 @@
         const price = choices ? Math.min(...choices.map(opt => opt.price)) : item.price;
         const label = choices ? tx(COPY.from) + ' ' + money(price) : money(price);
         const name = esc(tx(item.name));
-        const info = `<span class="feature-name">${name}</span><span class="feature-price">${esc(label)}</span><span class="feature-arrow" aria-hidden="true">↗</span>`;
+        const cost = `<span class="feature-price">${esc(label)}</span><span class="feature-arrow" aria-hidden="true">↗</span>`;
+        const featureName = `<span class="feature-name">${name}</span>`;
         const attrs = `type="button" class="featured" data-detail="${item.id}" aria-label="${esc(t('viewDetail'))} · ${name} · ${esc(label)}"`;
-        if (gid === 'salon') {
-            return `<button ${attrs}>
-                <span class="tea-portrait"><span class="tea-frame"><img src="${asset(MENU_MOCK.salon.imageBase + item.image)}" alt=""></span>
-                <span class="tea-seal" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="40" cy="40" r="36"/><circle cx="40" cy="40" r="31" stroke-dasharray="1 4"/>
-                    <path d="M22 39h31c-1 23-29 23-31 0ZM52 41c12-5 9 10-4 9M22 57h34M36 35c4-8-7-8 1-16M44 34c5-6-5-6 1-12"/>
-                </svg></span></span><span class="feature-caption">${info}</span></button>`;
-        }
         if (gid === 'mocsa' || gid === 'rizdor') {
             const photo = gid === 'rizdor' && item.id === 'hmong-hotpot'
                 ? `<img class="rd-hero-photo" src="${asset(MENU_MOCK.rizdor.heroImage)}" alt="">`
@@ -174,14 +168,20 @@
             const kicker = gid === 'mocsa' ? t('mocsaFeaturedLabel') : tx(item.badge) || t('rizdorKicker');
             return `<div class="ms-feature" aria-live="polite">
                 <button ${attrs}>${photo}<span class="feature-caption">
-                    <small>${esc(kicker)}</small>${info}</span></button>
+                    <small>${esc(kicker)}</small>${featureName}${cost}</span></button>
                 ${ids.length > 1 ? `<div class="slide-buttons">
                     <button type="button" data-slide="-1" aria-label="${esc(tx(COPY.prev))}">←</button>
                     <span>0${index+1} / 0${ids.length}</span>
                     <button type="button" data-slide="1" aria-label="${esc(tx(COPY.next))}">→</button>
                 </div>` : ''}</div>`;
         }
-        return `<button ${attrs}>${info}</button>`;
+        const caption = {salon:COPY.teaSpecial, thuongthien:COPY.special, thaiy:COPY.treatmentSpecial};
+        const art = {salon:'am-tra', thuongthien:'bat-com', thaiy:'thao-moc'};
+        return `<button ${attrs}>
+            <img class="dn-sketch" src="${asset(ASSETS.daiNam + art[gid] + '.svg')}" alt="">
+            <span class="dn-feature-label">${esc(tx(caption[gid]))}</span>
+            <span class="feature-caption">${featureName}<span class="dn-cost">${cost}</span></span>
+        </button>`;
     }
 
     function explore(label, sets = false) {
@@ -194,22 +194,28 @@
         const property = `<span class="property">${esc(brand.property)}</span>`;
         const title = esc(brand.title);
         const feature = featured(gid);
-        const ornament = '<span class="ornament" aria-hidden="true">◆</span>';
-        if (gid === 'salon') {
-            return `<header class="hero hero-salon"><div class="salon-intro">
-                <div class="salon-id">${logo}${property}</div>
-                <h1>Salon <em>de</em> Thé</h1><p class="serif-line">${esc(t('salonSubtitle'))}</p>
-                <p class="lead">${esc(t('salonIntro'))}</p>${explore(t('heroExplore'))}
-                </div>${feature}</header>`;
-        }
-        if (gid === 'thuongthien' || gid === 'thaiy') {
-            const spa = gid === 'thaiy';
-            return `<header class="hero palace hero-${gid}"><div class="rings" aria-hidden="true"></div>
-                <div class="palace-inner">${logo}${property}<h1>${title}</h1>
-                <p class="serif-line">${esc(spa ? tx(COPY.therapy) : t('thuongthienSubtitle'))}</p>
-                ${ornament}${feature}
-                <div class="hero-actions">${spa ? explore(tx(COPY.treatments)) : explore(tx(COPY.dishes)) + explore(tx(COPY.sets),true)}</div>
-                </div></header>`;
+        if (gid === 'salon' || gid === 'thuongthien' || gid === 'thaiy') {
+            const service = {salon:COPY.tea, thuongthien:COPY.restaurant, thaiy:COPY.therapy};
+            const actions = gid === 'thuongthien'
+                ? explore(tx(COPY.dishes)) + explore(tx(COPY.sets), true)
+                : explore(gid === 'thaiy' ? tx(COPY.treatments) : t('heroExplore'));
+            return `<header class="hero dn-hero">
+                <div class="dn-identity">
+                    <img class="dn-parent" src="${asset(ASSETS.daiNam + 'bienveillance.png')}" alt="Bienveillance">
+                    <span class="dn-branch" aria-hidden="true"></span>${logo}
+                </div>
+                <div class="dn-banner">
+                    <div class="dn-content">
+                        <div class="dn-intro">
+                            <div class="dn-label">${esc(tx(service[gid]))}</div>
+                            <h1>${title}</h1>
+                            <p>${esc(t(gid + 'Subtitle'))}</p>
+                            <div class="dn-actions">${actions}</div>
+                        </div>
+                        ${feature}
+                    </div>
+                </div>
+            </header>`;
         }
         const terrace = gid === 'rizdor';
         const text = t('mocsaIntro');

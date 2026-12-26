@@ -34,42 +34,6 @@ img { max-width: 100%; display: block; }
     to { opacity: 1; transform: none; }
 }
 
-.theme-salon {
-    --paper: #f4efe4;
-    --ink: #123e36;
-    --accent: #123e36;
-    --accent-2: #a8844f;
-    --muted: #6d7a72;
-    --card: #fffdf8;
-    --line: rgba(18, 62, 54, .16);
-    --soft: #e8e0d1;
-}
-.theme-thuongthien {
-    --paper: #f9f3e8;
-    --ink: #472026;
-    --accent: #722b31;
-    --accent-2: #b0713a;
-    --muted: #8a6f64;
-    --card: #fffbf4;
-    --line: rgba(114, 43, 49, .18);
-    --soft: #efe3d2;
-}
-/* Màu của phần thực đơn Đại Nam. Giữ nhận diện riêng ở phần hero. */
-.theme-thaiy,
-:is(.theme-salon, .theme-thuongthien) .subwrap,
-.item-dialog:is(.theme-salon, .theme-thuongthien) {
-    --paper:#f9f6ef;
-    --ink:#3a1a1f;
-    --accent:#5b282e;
-    --accent-2:#856128;
-    --muted:#705856;
-    --card:#fffcf6;
-    --line:rgba(91,40,46,.18);
-    --soft:#e9dccd;
-    color:var(--ink);
-}
-.panel:is(.theme-salon, .theme-thuongthien) { --paper:#f9f6ef }
-
 .panel h1, .panel h2, .panel h3, .panel h4 { font-family: var(--serif); margin: 0; }
 
 .eyebrow {
@@ -488,10 +452,8 @@ img { max-width: 100%; display: block; }
     --nav-height:56px;
     --inset:clamp(24px,5.5vw,80px);
     --outer:min(1280px, 100% - var(--inset) * 2);
-    --bar-bg:#123e36;
+    --bar-bg:#b2292d;
 }
-body[data-group=thuongthien] { --bar-bg:#65262c; }
-body[data-group=thaiy] { --bar-bg:#50232a; }
 body[data-group=rizdor], body[data-group=mocsa] { --bar-bg:#102e33; }
 button { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 button:focus-visible, .search-box:focus-within { outline:3px solid #b88634; outline-offset:2px; }

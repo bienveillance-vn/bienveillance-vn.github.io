@@ -25,7 +25,9 @@ Ba tab Đại Nam dùng mẫu thẻ đánh số của Thái Y Đường. La Terr
 
 Các mục nổi bật là lựa chọn ban đầu từ dữ liệu mẫu. Thay ID trong danh sách featured ở scripts/brands.js để đổi món. Giá lấy trực tiếp từ dữ liệu tương ứng.
 
-Ba menu Đại Nam dùng chung logo. La Terrassé dùng biểu trưng ruộng bậc thang từ tệp Riz d’Or Golden Terrace Logo.png trong thư mục Logos của Bienveillance và hiển thị tên cơ sở mới bên cạnh. Mộc Sa dùng họa tiết hình thoi của trang mẫu. Hai bộ ảnh ghép được định vị bằng CSS theo từng món. Không cần tải từ các trang tham chiếu khi mở menu.
+Ba menu của Đại Nam dùng chữ ký Bienveillance từ sơ đồ thương hiệu, logo ngang nguyên bản ở trang 5 và hoa văn trang 8 của DNTYV Brand Identity. Tiêu đề dùng Lato Medium, nội dung dùng Lato Light. Màu đỏ #B2292D theo RGB của trang 10. Màu nâu #473627 lấy từ ô mẫu vì mã RGB được in trùng với màu đỏ. Ba hình minh họa nét vàng nằm trong assets/dai-nam. Phông Lato 2.015 kèm giấy phép SIL OFL nằm trong assets/fonts.
+
+ La Terrassé dùng biểu trưng ruộng bậc thang từ tệp Riz d’Or Golden Terrace Logo.png trong thư mục Logos của Bienveillance và hiển thị tên cơ sở mới bên cạnh. Mộc Sa dùng họa tiết hình thoi của trang mẫu. Hai bộ ảnh ghép được định vị bằng CSS theo từng món. Không cần tải từ các trang tham chiếu khi mở menu.
 
 ## Cấu trúc và cập nhật
 
@@ -37,6 +39,7 @@ Ba menu Đại Nam dùng chung logo. La Terrassé dùng biểu trưng ruộng b�
 | scripts/order.js | Tab, tìm kiếm, bộ lọc, hộp chi tiết, giỏ và đơn |
 | scripts/assets.js | Đường dẫn dùng trong bản thư mục |
 | styles/common.css và styles/responsive.css | Bố cục chung và các cỡ màn hình |
+| styles/dai-nam.css | Nhận diện, phần đầu và thẻ chung cho Trà Viện, nhà hàng Thượng Thiện và Thái Y Đường |
 | styles/salon-de-the.css, thuong-thien.css, thai-y-duong.css, la-terrasse.css, moc-sa.css | Giao diện từng menu |
 | tools/build-offline.py | Đóng gói lại bản độc lập với Python 3 |
 

@@ -1,64 +1,6 @@
-/* Thẻ thực đơn dùng chung cho ba tab Đại Nam. */
-.therapy-group { margin-bottom: 30px; }
-.therapy-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-.therapy-num {
-    font-family: var(--serif);
-    font-size: 15px;
-    color: var(--accent-2);
-    border: 1px solid var(--accent-2);
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-.therapy-head h3 { font-size: 26px; font-weight: 600; color: var(--accent); }
-.therapy-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-.therapy-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px 18px;
-}
-.therapy-card h4 { font-size: 16.5px; font-weight: 600; margin-bottom: 5px; line-height: 1.3; }
-.therapy-card > p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
-.therapy-options { display: flex; flex-direction: column; gap: 7px; }
-.therapy-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px 8px 13px;
-    border-radius: 9px;
-    background: var(--soft);
-    font-size: 13px;
-}
-.therapy-option > span, .drink-view { flex: 1; min-width:0; color: var(--ink); }
-.therapy-option strong { font-size: 13.5px; color: var(--accent); white-space: nowrap; }
-
-
-
-.hero-thaiy { background:#5b282e; box-shadow:inset 0 0 0 10px #5b282e, inset 0 0 0 11px #b69b6666 }
-.hero-thaiy .rings::before, .hero-thaiy .rings::after { border:1px solid #dac08d52; box-shadow:inset 0 0 0 12px #5b282e,inset 0 0 0 13px #dac08d47; transform:translate(-76%,-50%); background:repeating-radial-gradient(circle, transparent 0 45px,#dabc8c36 46px,transparent 47px) }
-.hero-thaiy .rings::after { transform:translate(76%,-50%) }
-.hero-thaiy h1 { letter-spacing:-.02em }
-.hero-thaiy .serif-line { font-size:clamp(27px,2.4vw,38px) }
-.hero-thaiy .hero-cta { background:#f9f6ef }
-.therapy-card { display:flex; flex-direction:column }
-.therapy-card h4 + .therapy-options { padding-top:7px }
-.therapy-options { margin-top:auto }
-.therapy-option, .therapy-option strong { font-size:15px }
-.heritage { margin:42px auto 0; background:#efe7d7; display:grid; grid-template-columns:1fr 1fr; align-items:center }
+/* Mộc bản gốc ở cuối menu trị liệu. */
+.heritage { margin:42px auto 0; background:var(--soft); display:grid; grid-template-columns:1fr 1fr; align-items:center }
 .heritage img { width:100%; max-height:300px; object-fit:cover }
 .heritage figcaption { padding:clamp(20px,4vw,54px) }
-.heritage h2 { font-weight:400; margin:12px 0; font-size:clamp(26px,2.8vw,40px); line-height:1.3 }
+.heritage h2 { font-weight:500; margin:12px 0; font-size:clamp(26px,2.8vw,40px); line-height:1.3 }
 .heritage p { color:var(--muted); margin:0 }

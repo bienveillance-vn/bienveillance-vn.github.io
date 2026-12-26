@@ -1,0 +1,140 @@
+/* Đại Nam Thái Y Viện · nhận diện trang 5, 8, 10 và 11 */
+@font-face {
+    font-family:Lato; font-weight:300; font-display:swap;
+    src:url("../assets/fonts/Lato-Light.ttf") format("truetype");
+}
+@font-face {
+    font-family:Lato; font-weight:500; font-display:swap;
+    src:url("../assets/fonts/Lato-Medium.ttf") format("truetype");
+}
+body:is([data-group=salon],[data-group=thuongthien],[data-group=thaiy]),
+:is(.theme-salon,.theme-thuongthien,.theme-thaiy) {
+    --sans:Lato,"PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;
+    --serif:var(--sans);
+    --paper:#fff;
+    --card:#fff;
+    --ink:#473627;
+    --muted:#594939;
+    --accent:#b2292d;
+    --accent-2:#896a33;
+    --gold:#c4ab70;
+    --line:#e2d9ca;
+    --soft:#faf8f4;
+    font-family:var(--sans);
+    font-weight:300;
+    font-synthesis:none;
+    color:var(--ink);
+}
+body:is([data-group=salon],[data-group=thuongthien],[data-group=thaiy]) :is(.topbar,.main-tab,.table-chip,.mock-badge,.toast) { font-weight:500 }
+body:is([data-group=salon],[data-group=thuongthien],[data-group=thaiy]) .main-tabs { background:#fff }
+:is(.theme-salon,.theme-thuongthien,.theme-thaiy) :is(h1,h2,h3,h4,button,strong,legend,.count-badge,.dialog-price,.qty-ctrl span,.order-head,.cart-line-total,.order-line-total,.eyebrow,.sum-row.grand span) { font-weight:500 }
+
+/* Giữ logo ngang và chữ ký trên nền trắng. */
+.dn-identity { display:flex; justify-content:center; align-items:center; gap:clamp(12px,2.25vw,34px); padding:22px 0 }
+.dn-identity .property-logo { width:min(38vw,180px); height:auto }
+.dn-parent { width:min(35vw,162px); height:auto }
+.dn-branch { display:block; width:clamp(18px,5vw,78px); height:1px; position:relative; background:var(--gold) }
+.dn-branch::before, .dn-branch::after {
+    content:""; position:absolute; left:0; top:-2px;
+    width:5px; height:5px; background:inherit; transform:rotate(45deg);
+}
+.dn-branch::after { left:auto; right:0 }
+
+.dn-banner { background:var(--accent); color:#fff; position:relative; isolation:isolate; overflow:hidden }
+.dn-banner::before, .dn-banner::after {
+    content:""; position:absolute; top:0; bottom:0; width:26%; left:0;
+    background:url("../assets/dai-nam/hoa-van.png") left center / auto 100% no-repeat;
+    mask-image:linear-gradient(to right,#000,transparent); opacity:.7; z-index:-1;
+}
+.dn-banner::after { left:auto; right:0; transform:scaleX(-1) }
+.dn-content {
+    width:var(--outer); margin:auto; max-width:1100px; display:grid;
+    grid-template-columns:1.08fr 1fr; align-items:center; gap:4%;
+    padding:clamp(24px,2.7vw,40px) 0;
+}
+.dn-intro { padding-block:8px; padding-left:4% }
+.dn-label, .dn-feature-label {
+    font-size:13px; letter-spacing:.2em; font-weight:500;
+    display:flex; align-items:center; gap:14px; text-transform:uppercase; color:#ffe4ae;
+}
+.dn-label::before, .dn-feature-label::before, .dn-feature-label::after {
+    content:""; height:1px; width:34px; background:var(--gold);
+}
+.dn-intro h1 { font-size:clamp(43px,5.1vw,76px); margin:11px 0; line-height:1.12; letter-spacing:-.025em }
+.dn-intro p { font-size:clamp(18px,1.6vw,23px); margin:0; text-wrap:balance }
+.dn-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px }
+.dn-actions .hero-cta { background:#fff; color:var(--accent); font-size:16px; padding:10px 21px; gap:16px }
+.dn-actions [data-sets] { color:#fff; border-color:#f1d9a6; background:none }
+.dn-actions .hero-cta:hover { background:#ffedc9; color:var(--ink); filter:none }
+.dn-banner button:focus-visible { outline-color:white }
+.dn-hero .featured { justify-self:center; width:100%; min-width:0; flex-direction:column; gap:10px; text-align:center }
+.dn-sketch { width:min(90%,360px); height:auto; transition:transform .25s }
+.dn-hero .featured:hover .dn-sketch { transform:translateY(-3px) }
+.dn-feature-label { font-size:12px; letter-spacing:.17em; justify-content:center }
+.dn-hero .feature-caption { display:flex; gap:6px 14px; align-items:center; justify-content:center; flex-wrap:wrap }
+.dn-cost { display:inline-flex; align-items:center; gap:12px }
+.dn-hero .feature-name { font-weight:500; font-size:clamp(20px,1.85vw,27px); text-wrap:balance }
+.dn-hero .feature-price { font-size:17px; font-weight:500; white-space:nowrap }
+.dn-hero .feature-arrow { height:32px; width:32px; color:#ffe4ae; font-size:17px }
+
+/* Thực đơn, giỏ hàng và hộp chi tiết */
+:is(.theme-salon,.theme-thuongthien,.theme-thaiy) :is(.filter-chip,.search-box) { border-radius:3px }
+:is(.theme-salon,.theme-thuongthien,.theme-thaiy) .search-box input { font-size:16px; font-weight:500 }
+.therapy-group { margin:30px 0 36px }
+.therapy-head { display:flex; align-items:center; gap:14px; margin-bottom:16px }
+.therapy-head::after { content:""; height:1px; background:var(--line); flex:1 }
+.therapy-num { font-size:18px; color:var(--accent-2); font-weight:500; letter-spacing:.06em; display:flex; align-items:center; gap:14px }
+.therapy-num::after { content:""; width:6px; height:6px; transform:rotate(45deg); background:var(--gold) }
+.therapy-head h3 { color:var(--accent); font-size:clamp(24px,2vw,30px); line-height:1.25 }
+.therapy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.panel .therapy-card {
+    background:white; border:1px solid var(--line); border-radius:3px;
+    padding:18px 20px; display:flex; flex-direction:column;
+}
+.panel .therapy-card h4 { font-weight:500; font-size:clamp(20px,1.6vw,23px); text-wrap:pretty }
+.menu-list .therapy-card :is(p,ul) { font-size:17px; line-height:1.55; margin:6px 0 0; color:var(--ink) }
+.therapy-options { display:grid; gap:5px; margin-top:auto; padding-top:16px }
+.therapy-option { display:flex; align-items:center; gap:12px; background:var(--soft); padding:6px 8px 6px 14px; font-size:16px }
+.therapy-option > span,.drink-view { flex:1; min-width:0; color:var(--ink); font-size:16px }
+.therapy-option strong { color:var(--accent); white-space:nowrap; font-variant-numeric:tabular-nums; font-size:17px }
+.therapy-option .add-btn { background:var(--accent); border:1px solid var(--accent); color:white }
+.therapy-option .add-btn:hover { background:var(--ink); border-color:var(--ink) }
+:is(.theme-salon,.theme-thuongthien,.theme-thaiy) .dialog-info p { font-size:16px }
+@media (min-width:711px) and (max-width:760px) {
+    body:is([data-group=salon],[data-group=thuongthien],[data-group=thaiy]) .main-tabs { justify-content:center }
+}
+@media (max-width:990px) {
+    .dn-intro { padding-left:0 }
+    .dn-actions .hero-cta { padding:9px 13px; font-size:15px; gap:8px }
+    .dn-hero .feature-name { flex-basis:100% }
+}
+@media (max-width:760px) {
+    .dn-identity { padding:16px 0 }
+    .dn-banner::before,.dn-banner::after { width:30%; background-size:auto 68%; background-repeat:repeat-y; opacity:.5 }
+    .dn-content { grid-template-columns:1fr; gap:22px; padding:26px 0 22px }
+    .dn-intro { padding:0; text-align:center }
+    .dn-intro h1 { font-size:clamp(36px,10.5vw,53px); margin:7px 0 }
+    .dn-intro p { font-size:18px }
+    .dn-label { justify-content:center; font-size:12px }
+    .dn-label::after { content:""; height:1px; width:34px; background:var(--gold) }
+    .dn-actions { margin-top:17px; justify-content:center }
+    .dn-actions .hero-cta { min-height:44px; font-size:14px; padding:9px 12px }
+    .dn-hero .featured { gap:5px }
+    .dn-sketch { width:clamp(195px,54vw,265px) }
+    .dn-hero .feature-caption { gap:5px 12px }
+    .dn-hero .feature-price { font-size:16px }
+    .dn-hero .feature-arrow { width:26px; height:26px }
+    .dn-feature-label { font-size:11px }
+    .therapy-grid { grid-template-columns:minmax(0,1fr); gap:12px }
+    .therapy-group { margin:24px 0 }
+    .therapy-head,.therapy-num { gap:10px }
+    .panel .therapy-card { padding:15px }
+    .therapy-option { padding:6px 7px 6px 10px; gap:7px }
+    .therapy-option > span,.drink-view,.therapy-option strong { font-size:15px }
+}
+@media (max-width:380px) {
+    .dn-actions .hero-cta { font-size:13px; padding-inline:8px; gap:5px }
+    .dn-actions { gap:6px }
+    .panel .therapy-card { padding:12px }
+    .therapy-option > span,.drink-view { font-size:14px }
+}

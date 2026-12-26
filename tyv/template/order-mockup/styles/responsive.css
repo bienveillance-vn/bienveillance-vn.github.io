@@ -1,18 +1,10 @@
-/* Sử dụng ngưỡng theo bề rộng nội dung, kể cả khi khách phóng to chữ. */
-@media (max-width:1210px) {
-    .hero-salon { padding-inline:1% }
-}
+/* Bố cục tablet và điện thoại */
 @media (max-width:990px) {
     :root { --inset:4vw }
     .ms-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .cart-layout { grid-template-columns:1fr }
     .cart-summary { position:static }
     .search-box { flex:1 1 235px; max-width:100% }
-    .hero-salon { gap:5%; grid-template-columns:1.05fr 1fr }
-    .hero-salon h1 { font-size:6vw }
-    .salon-id { gap:10px; margin-bottom:15px }
-    .salon-id .property { font-size:11px; letter-spacing:.12em }
-    .salon-id .property-logo { width:50px; height:48px }
     .ms-banner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4% }
     .ms-feature { min-height:320px; min-width:0 }
     .menu-controls { gap:14px }
@@ -37,27 +29,12 @@
     .menu-controls .search-box { flex:0 0 auto; min-width:0 }
     .search-box input { font-size:16px }
     .filter-chip { padding:7px 12px; font-size:13px; min-height:40px }
-    .hero-salon { grid-template-columns:1fr; gap:32px; padding:24px 0 26px }
-    .salon-intro, .ms-copy { text-align:center }
-    .salon-id, .ms-copy .eyebrow { justify-content:center }
-    .hero-salon h1 { font-size:clamp(40px,11.6vw,65px) }
-    .hero-salon .serif-line { font-size:26px; margin-top:10px }
-    .hero-salon .featured { width:min(92%,354px); padding-right:4% }
-    .tea-portrait { aspect-ratio:1.42 }
-    .hero-salon .feature-caption { gap:8px; padding-top:18px }
+    .ms-copy { text-align:center }
+    .ms-copy .eyebrow { justify-content:center }
     .feature-name { font-size:21px }
     .feature-price { font-size:14px }
     .lead { margin:14px auto 19px; line-height:1.65; font-size:15px }
     .hero-cta { font-size:14px; min-height:46px; padding:11px 17px; gap:14px }
-    .palace { padding:30px var(--inset) 34px }
-    .rings::before, .rings::after { opacity:.45 }
-    .palace .property { font-size:11px; letter-spacing:.15em }
-    .palace h1 { font-size:clamp(38px,10vw,62px); margin:10px 0 14px }
-    .palace .serif-line { font-size:clamp(22px,5.8vw,30px); line-height:1.3 }
-    .palace .featured { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px }
-    .palace .feature-arrow { grid-column:2; grid-row:1/3 }
-    .hero-actions { gap:10px }
-    .hero-actions .hero-cta { font-size:13px; padding:11px 13px; gap:8px }
     .therapy-grid, .heritage, .ms-banner { grid-template-columns:minmax(0,1fr) }
     .hero-rizdor .ms-sign .property-logo { width:75px; height:36px }
     .hero-rizdor .ms-sign h1 { font-size:clamp(21px,5.8vw,26px) }
@@ -95,7 +72,6 @@
 }
 @media(max-width:640px) {
     .ms-grid { grid-template-columns:minmax(0,1fr); gap:20px }
-    .hero-salon .feature-name { font-size:20px }
     .panel article h3, .panel article h4 { font-size:20px }
 }
 @media(max-width:480px) {
@@ -108,8 +84,6 @@
     .flag-btn { width:32px }
     .flag-btn svg { width:21px; height:14px }
     .lang-flags { margin:0 }
-    .hero-actions { flex-direction:column; align-items:stretch; padding:0 14px }
-    .hero-salon .feature-caption { flex-wrap:wrap }
     .ms-sign .property { margin-left:auto; padding-left:8px; font-size:9px }
     .subtab { padding-inline:3px; font-size:11.5px }
     .filter-chip { padding-inline:10px }

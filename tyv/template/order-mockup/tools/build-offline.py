@@ -49,7 +49,7 @@ const asset = (() => {
     html = re.sub(script, '',html)
     policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">"""
     html = html.replace('<title>',policy+'\n    <title>',1)
-    license_text = (ROOT/'assets/fonts/OFL.txt').read_text(encoding='utf8')
+    license_text = "\n".join(p.read_text(encoding="utf8") for p in sorted((ROOT/"assets/fonts").glob("*OFL.txt")))
     html = html.replace('</head>', '<!--\n'+license_text.replace('--','- -')+'\n-->\n</head>')
     for js in scripts:
         assert '</script' not in js.lower()

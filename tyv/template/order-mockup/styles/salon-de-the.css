@@ -28,27 +28,15 @@
 .illustration svg { width: 84px; height: 84px; }
 .illustration span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
-.theme-salon { --paper:#f6f3ea; --accent-2:#87632c; --muted:#53665e }
-.hero-salon {
-    width:var(--outer); margin:auto; display:grid; align-items:center;
-    grid-template-columns:1.1fr 1fr; gap:5%;
-    padding:clamp(32px,3.4vw,56px) 3% clamp(32px,3vw,48px); border-bottom:1px solid var(--line);
-}
-.salon-id { display:flex; gap:16px; align-items:center; margin-bottom:20px }
-.salon-id .property { color:var(--accent) }
-.hero-salon h1 { font-size:clamp(50px,6.45vw,98px) }
-.hero-salon h1 em { font-size:.83em; color:var(--accent-2) }
-.hero-salon .serif-line { font-family:var(--serif); font-style:italic; font-size:clamp(26px,2.6vw,42px); color:var(--accent-2); margin:16px 0 0 }
-.salon-intro .lead { color:#475e53 }
-.hero-salon .featured { display:block; width:min(100%,462px); padding-right:min(5%,22px); justify-self:center }
-.tea-portrait { position:relative; display:block; width:100%; aspect-ratio:1.13 }
-.tea-frame { display:block; overflow:hidden; position:absolute; inset:0; border-radius:52% 52% 2px 2px / 58% 58% 2px 2px; outline:1px solid #ac8c55; outline-offset:6px }
-.tea-frame img { position:absolute; width:139%; height:131%; top:-27%; left:-19.5%; max-width:none; object-fit:cover }
-.tea-seal { position:absolute; right:-5%; bottom:6%; display:grid; place-items:center; width:21%; color:#977137; background:var(--paper); border-radius:50% }
-.tea-seal svg { width:100%; height:auto }
-.hero-salon .feature-caption { display:flex; align-items:center; gap:14px; padding:21px 0 0 }
-.hero-salon .feature-name { margin-right:auto }
-.hero-salon .feature-arrow { width:32px; height:32px }
-
 .theme-salon .dialog-photo:has(>img) { container-type:size }
 .theme-salon .dialog-photo > img { inset:auto; left:50%; top:50%; width:168%; width:max(168cqw,178cqh); max-width:none; height:auto; transform:translate(-50%,-59%) }
+
+/* Chỉ lấy phần ảnh bên dưới tên in sẵn trên tờ thực đơn gốc. */
+.theme-salon:has([data-id="tea-five"]) .dialog-photo > img {
+    width:max(117cqw,158cqh);
+    top:0; transform:translate(-50%,-21.4%);
+}
+@media (max-width:760px) {
+    .item-dialog.theme-salon { width:min(460px,92vw) }
+    .theme-salon .dialog-photo { height:min(36vh,275px) }
+}

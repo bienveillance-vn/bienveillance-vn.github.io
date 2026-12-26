@@ -22,7 +22,7 @@ const ASSETS = {
 const SALON = {
     id: 'salon',
     name: 'Salon de Thé',
-    logo: ASSETS.daiNam + 'logo.png',
+    logo: ASSETS.daiNam + 'dai-nam-thai-y-vien.png',
     heroImage: ASSETS.salon + 'five-blessings-tea.jpg',
     imageBase: ASSETS.salon,
     categories: [
@@ -66,7 +66,7 @@ const SALON = {
 const THUONGTHIEN = {
     id: 'thuongthien',
     name: 'Thượng Thiện',
-    logo: ASSETS.daiNam + 'logo.png',
+    logo: ASSETS.daiNam + 'dai-nam-thai-y-vien.png',
     categories: [
         { id: 'signature', name: L('Món tuyển chọn', 'Signature dishes', 'Plats signature', 'おすすめ料理', '招牌菜') },
         { id: 'viet', name: L('Cơm Việt & bánh Huế', 'Vietnamese rice & Hue cakes', 'Riz vietnamien & gâteaux de Hué', 'ベトナムご飯＆フエ料理', '越式米饭与顺化糕点') },
@@ -151,7 +151,7 @@ const THUONGTHIEN = {
 const THAIY = {
     id: 'thaiy',
     name: 'Thái Y Đường',
-    logo: ASSETS.daiNam + 'logo.png',
+    logo: ASSETS.daiNam + 'dai-nam-thai-y-vien.png',
     heroImage: ASSETS.thaiy + 'thaiy-woodblock-1810.jpg',
     categories: [
         { id: 'sommeil', name: L('Trị liệu hỗ trợ giấc ngủ', 'Sleep support therapy', 'Soin du sommeil', '睡眠サポート療法', '助眠理疗') },
