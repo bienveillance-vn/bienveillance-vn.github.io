@@ -142,10 +142,10 @@
         return `<img class="property-logo" src="${asset(MENU_MOCK[gid].logo)}" alt="${esc(BRANDS[gid].property)}">`;
     }
 
-    function mocsaPhoto(item) {
-        const row = MOCSA_PHOTOS.findIndex(list => list.includes(item.id));
+    function mocsaPhoto(id) {
+        const row = MOCSA_PHOTOS.findIndex(list => list.includes(id));
         if (row < 0) return '';
-        const col = MOCSA_PHOTOS[row].indexOf(item.id);
+        const col = MOCSA_PHOTOS[row].indexOf(id);
         const x = [19.8, 50.1, 80.24][col], y = [24.63, 50.67, 76.85][row];
         return `<span class="menu-crop" style="--tx:-${x}%;--ty:-${y}%"><img src="${asset(MENU_MOCK.mocsa.photoSheet)}" alt=""></span>`;
     }
@@ -191,7 +191,6 @@
     function heroHtml(gid) {
         const brand = BRANDS[gid];
         const logo = brandLogo(gid);
-        const property = `<span class="property">${esc(brand.property)}</span>`;
         const title = esc(brand.title);
         const feature = featured(gid);
         if (gid === 'salon' || gid === 'thuongthien' || gid === 'thaiy') {
@@ -217,37 +216,35 @@
                 </div>
             </header>`;
         }
-        if (gid === 'mocsa') {
-            const intro = t('mocsaIntro');
-            const stop = intro.search(/[.。]/) + 1;
-            return `<header class="hero hillstay">
-                <div class="dn-identity hillstay-sign">
-                    <img class="dn-parent" src="${asset(ASSETS.daiNam + 'bienveillance.png')}" alt="Bienveillance">
-                    <span class="dn-branch" aria-hidden="true"></span>
-                    <div class="hillstay-property">${logo}
-                        <span aria-hidden="true">Mã Pì Lèng<small>Hillstay</small></span>
+        const terrace = gid === 'rizdor';
+        const intro = t('mocsaIntro');
+        const stop = intro.search(/[.。]/) + 1;
+        const slogan = terrace
+            ? [t('rizdorTitle1'),t('rizdorTitleEm')].join(['ja','zh'].includes(state.lang) ? '' : ' ')
+            : intro.slice(0,stop);
+        const propertyName = terrace
+            ? '<small>Ermitage du</small>Riz d’Or'
+            : 'Mã Pì Lèng<small>Hillstay</small>';
+        return `<header class="hero highland-menu ${terrace ? 'terrasse' : 'hillstay'}">
+            <div class="dn-identity highland-sign">
+                <img class="dn-parent" src="${asset(ASSETS.daiNam + 'bienveillance.png')}" alt="Bienveillance">
+                <span class="dn-branch" aria-hidden="true"></span>
+                <div class="highland-property">${logo}<span aria-hidden="true">${propertyName}</span></div>
+            </div>
+            <div class="highland-cover">
+                <div class="ms-banner">
+                    <div class="ms-copy">
+                        <div class="eyebrow">${esc(t(terrace ? 'rizdorStoryEyebrow' : 'mocsaKicker'))}
+                            <i aria-hidden="true"></i> ${terrace ? 'Hoàng Su Phì' : 'Mèo Vạc'}</div>
+                        <h1>${title}</h1>
+                        <p class="highland-slogan">${esc(slogan)}</p>
+                        <p class="lead">${esc(terrace ? t('rizdorStoryText') : intro.slice(stop).trim())}</p>
+                        ${explore(t(terrace ? 'heroExplore' : 'mocsaExplore'))}
                     </div>
+                    ${feature}
                 </div>
-                <div class="hillstay-cover">
-                    <div class="ms-banner">
-                        <div class="ms-copy">
-                            <div class="eyebrow">${esc(t('mocsaKicker'))} <i aria-hidden="true"></i> Mèo Vạc</div>
-                            <h1>${title}</h1>
-                            <p class="hillstay-slogan">${esc(intro.slice(0,stop))}</p>
-                            <p class="lead">${esc(intro.slice(stop).trim())}</p>
-                            ${explore(t('mocsaExplore'))}
-                        </div>
-                        ${feature}
-                    </div>
-                </div>
-            </header>`;
-        }
-        return `<header class="hero hero-mocsa hero-rizdor">
-            <div class="ms-sign">${logo}<h1>${title}</h1>${property}<span class="region">Hoàng Su Phì</span></div>
-            <div class="ms-banner"><div class="ms-copy"><div class="eyebrow">${esc(t('rizdorStoryEyebrow'))}</div>
-            <h2>${esc(t('rizdorTitle1'))} <em>${esc(t('rizdorTitleEm'))}</em></h2>
-            <p class="lead">${esc(t('rizdorStoryText'))}</p>${explore(t('heroExplore'))}</div>${feature}</div>
-            </header>`;
+            </div>
+        </header>`;
     }
 
     function filtersHtml(gid) {
@@ -418,7 +415,7 @@
         return html;
     }
 
-    /* La Terrassé và Mộc Sa · ảnh lấy từ đúng thực đơn của mỗi nhà hàng. */
+    /* Ảnh trong danh sách, món nổi bật và hộp chi tiết dùng chung nguồn. */
     function rdPhotoStyle(g, photo) {
         const sheet = g.photoSheet;
         const bgSizeX = (sheet.width / photo.width * 100).toFixed(3);
@@ -430,7 +427,8 @@
     }
 
     function restaurantPhoto(gid, item) {
-        if (gid === 'mocsa') return mocsaPhoto(item);
+        const shared = gid === 'mocsa' ? item.id : TERRASSE_MOCSA_PHOTOS[item.id];
+        if (shared) return mocsaPhoto(shared);
         return `<span class="rd-photo" style="${rdPhotoStyle(MENU_MOCK[gid], item.photo)}"></span>`;
     }
 
@@ -672,8 +670,7 @@
         let media = '';
         if (item.image) media = `<img src="${asset(g.imageBase + item.image)}" alt="">`;
         else if (item.illustration) media = illustrationHtml(item.illustration, tx(item.name));
-        else if (gid === 'mocsa') media = mocsaPhoto(item);
-        else if (item.photo) media = `<div class="rd-photo" style="${rdPhotoStyle(g,item.photo)}"></div>`;
+        else if (gid === 'mocsa' || gid === 'rizdor') media = restaurantPhoto(gid, item);
         dialog.className = 'item-dialog theme-' + gid + (media ? '' : ' compact');
         dialog.innerHTML = `<button type="button" class="dialog-close" data-dialog-close aria-label="${esc(t('close'))}">×</button>
             <div class="dialog-layout">

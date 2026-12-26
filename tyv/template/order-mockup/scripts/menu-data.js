@@ -201,7 +201,7 @@ const SIZE_LARGE = L('Lớn', 'Large', 'Grand', '大', '大份');
 const RIZDOR = {
     id: 'rizdor',
     name: 'Ermitage du Riz d’Or',
-    logo: ASSETS.rizdor + 'rizdor-logo.png',
+    logo: ASSETS.rizdor + 'ermitage-du-riz-dor.svg',
     heroImage: ASSETS.rizdor + 'rizdor-hero-food.jpg',
     closingImage: ASSETS.rizdor + 'rizdor-restaurant.jpg',
     imageBase: ASSETS.rizdor,

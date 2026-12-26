@@ -36,16 +36,8 @@
     .lead { margin:14px auto 19px; line-height:1.65; font-size:15px }
     .hero-cta { font-size:14px; min-height:46px; padding:11px 17px; gap:14px }
     .therapy-grid, .heritage, .ms-banner { grid-template-columns:minmax(0,1fr) }
-    .hero-rizdor .ms-sign .property-logo { width:75px; height:36px }
-    .hero-rizdor .ms-sign h1 { font-size:clamp(21px,5.8vw,26px) }
     .ms-story.rd-closing { grid-template-columns:1fr }
     .ms-banner { gap:25px; padding:28px 0 }
-    .ms-sign { gap:10px; padding:14px 0 }
-    .ms-sign h1 { font-size:26px; flex-shrink:0 }
-    .ms-sign .property-logo { width:36px; height:36px }
-    .ms-sign .property { font-size:10px; letter-spacing:.12em; padding-left:12px }
-    .ms-sign .region { display:none }
-    .ms-copy h2 { font-size:clamp(37px,9.8vw,56px) }
     .ms-copy .eyebrow { font-size:11px; margin-bottom:13px }
     .ms-copy .eyebrow::before { display:none }
     .ms-feature { min-height:280px; aspect-ratio:1.32 }
@@ -74,17 +66,11 @@
     .ms-grid { grid-template-columns:minmax(0,1fr); gap:20px }
     .panel article h3, .panel article h4 { font-size:20px }
 }
-@media(max-width:480px) {
-    .hero-rizdor .ms-sign { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 14px }
-    .hero-rizdor .ms-sign .property-logo { grid-row:1/3 }
-    .hero-rizdor .ms-sign .property { padding:0; margin:0; border:0 }
-}
 @media(max-width:370px) {
     .topbar { padding:0 8px }
     .flag-btn { width:32px }
     .flag-btn svg { width:21px; height:14px }
     .lang-flags { margin:0 }
-    .ms-sign .property { margin-left:auto; padding-left:8px; font-size:9px }
     .subtab { padding-inline:3px; font-size:11.5px }
     .filter-chip { padding-inline:10px }
     .therapy-card, .cart-list { padding-inline:12px }

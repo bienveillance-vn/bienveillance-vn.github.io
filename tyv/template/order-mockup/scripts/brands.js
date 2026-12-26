@@ -30,6 +30,15 @@ const COPY = {
     main: L('Thực đơn các cơ sở','Venue menus','Cartes des établissements','施設別メニュー','各场所菜单')
 };
 
+// La Terrassé mượn ảnh, giữ nguyên tên, giá và khẩu phần của nhà hàng.
+const TERRASSE_MOCSA_PHOTOS = {
+    'steamed-sausage': 'ms-lap-xuong',
+    'pork-belly': 'ms-ba-chi',
+    'grilled-pork': 'ms-thit-nuong',
+    'crispy-carp': 'ms-ca-song',
+    'beef-steak': 'ms-bo-nuong'
+};
+
 // Toạ độ tâm từng ảnh trên tờ thực đơn Mộc Sa gốc, theo ID để lọc không làm đổi ảnh.
 const MOCSA_PHOTOS = [
     ['ms-ga-nuong', 'ms-ca-song', 'ms-nom-ga'],

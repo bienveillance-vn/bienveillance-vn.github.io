@@ -56,28 +56,15 @@
 .ms-story p { margin: 0 0 14px; font-size: 14px; line-height: 1.85; color: #5f4a3f; max-width: 860px; }
 .ms-story small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
-.theme-rizdor {
-    --paper:#fbf8f0; --card:#fffdf8; --ink:#102a31; --accent:#102e33; --accent-2:#b53c30;
-    --muted:#505e5f; --soft:#f3ede1; --line:#193c4229; --serif:Lora,"Playfair Display",Georgia,serif;
-}
-.hero-mocsa { width:var(--outer); margin:auto }
-.ms-sign { display:flex; align-items:center; gap:17px; padding:21px 0; border-bottom:1px solid var(--line) }
-.ms-sign .property-logo { width:47px; height:47px }
-.ms-sign h1 { font-weight:700; font-size:32px }
-.ms-sign .property { padding-left:20px; border-left:1px solid var(--line); font-size:12px; margin-left:4px }
-.ms-sign .region { margin-left:auto; font-size:13px; font-weight:600; color:var(--accent-2) }
 .ms-banner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:5%; align-items:center; padding:38px 0 44px; border-bottom:1px solid var(--line) }
 .ms-copy .eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:22px }
 .ms-copy .eyebrow::before { content:""; width:34px; height:2px; background:var(--accent-2) }
-.ms-copy h2 { font-size:clamp(42px,4.6vw,70px); line-height:1.16 }
-.ms-copy h2 em { display:block; color:var(--accent-2) }
 .ms-copy .lead { color:#465457; max-width:42ch }
 .ms-feature { position:relative; min-height:365px; aspect-ratio:1.41; width:100%; isolation:isolate; background:#152e30 }
 .ms-feature .featured { width:100%; height:100%; position:absolute; inset:0; display:flex; align-items:end; color:white; overflow:hidden }
 .menu-crop { display:block; position:absolute; inset:0; overflow:hidden; container-type:size; background:#d8d2c3 }
 .menu-crop img { position:absolute; left:50%; top:50%; max-width:none; width:430%; width:max(389cqw,395cqh); height:auto; transform:translate(var(--tx),var(--ty)) }
 .ms-feature .menu-crop img { width:475%; width:max(392cqw,465cqh) }
-.theme-rizdor .ms-feature .featured::after { content:""; position:absolute; width:132px; height:132px; top:0; left:0; background:linear-gradient(135deg,#b53c30 0 15%,#efad40 15% 20%,#1c6b70 20% 27%,#fbf8f0 27% 29%,transparent 29%) }
 .ms-feature .feature-caption { display:grid; align-items:center; gap:6px 14px; grid-template-columns:minmax(0,1fr) auto; z-index:1; width:100%; padding:88px 6% 30px; background:linear-gradient(transparent,#081b1cdb 52%,#071a1cec) }
 .ms-feature small { text-transform:uppercase; color:#ffcd7e; font-size:11px; letter-spacing:.2em; font-weight:600; grid-column:1/-1 }
 .ms-feature .feature-name { font-size:clamp(25px,2.55vw,36px); grid-column:1 }
@@ -94,96 +81,97 @@
 .ms-group h3 { font-size:26px }
 .ms-size-row strong, .ms-size-label { font-size:14px }
 
-/* Mộc Sa · Mã Pì Lèng Hillstay */
+/* Khung chung cho Mộc Sa và La Terrassé */
 body[data-group=mocsa] { --bar-bg:#b21e21 }
-body[data-group=mocsa] .main-tabs { background:#fff }
-.theme-mocsa {
+body:is([data-group=mocsa],[data-group=rizdor]) .main-tabs { background:#fff }
+:is(.theme-mocsa,.theme-rizdor) {
     --paper:#fff; --card:#fff; --ink:#38231f; --accent:#b21e21; --accent-2:#935a17;
     --gold:#db9f46; --line:#eadcc9; --soft:#fcf6ed; --muted:#654f46;
     --serif:"Playfair Display",Georgia,serif;
 }
-.hillstay-sign .hillstay-property { display:flex; align-items:center; gap:clamp(6px,1vw,15px) }
-.hillstay-sign .hillstay-property .property-logo { width:clamp(52px,5vw,74px) }
-.hillstay-property > span {
+.highland-sign .highland-property { display:flex; align-items:center; gap:clamp(6px,1vw,15px) }
+.highland-sign .highland-property .property-logo { width:clamp(52px,5vw,74px) }
+.highland-property > span {
     font:400 clamp(16px,1.45vw,22px)/1.35 var(--serif); color:var(--accent);
     text-transform:uppercase; letter-spacing:.15em; white-space:nowrap; text-align:center;
 }
-.hillstay-property small { display:block; font-size:.61em; letter-spacing:.36em; padding-left:.36em }
-.hillstay-property small::before { content:""; display:block; width:30%; height:1px; margin:5px auto; background:var(--gold) }
-.hillstay-cover { background:var(--accent); color:white; position:relative; isolation:isolate }
-.hillstay-cover::before {
+.highland-property small { display:block; font-size:.61em; letter-spacing:.36em; padding-left:.36em }
+.highland-property small::before { content:""; display:block; width:30%; height:1px; margin:5px auto; background:var(--gold) }
+.highland-cover { background:var(--accent); color:white; position:relative; isolation:isolate }
+.highland-cover::before {
     content:""; position:absolute; z-index:-1; inset:0;
-    background:url("../assets/moc-sa/mien-da.svg") left bottom / max(100%,920px) auto no-repeat;
+    background-position:left bottom; background-size:max(100%,920px) auto; background-repeat:no-repeat;
     opacity:.48; pointer-events:none;
 }
-.hillstay .ms-banner {
+.hillstay .highland-cover::before { background-image:url("../assets/moc-sa/mien-da.svg") }
+.highland-menu .ms-banner {
     width:var(--outer); margin:auto; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
     padding:clamp(36px,3.3vw,56px) 0 clamp(62px,5vw,80px); border:0;
 }
-.hillstay .ms-copy { padding-left:4%; min-width:0 }
-.hillstay .ms-copy .eyebrow { color:#ffe3ac; letter-spacing:.15em; flex-wrap:wrap; gap:7px 12px; margin-bottom:14px }
-.hillstay .eyebrow::before { display:none }
-.hillstay .eyebrow i,.theme-mocsa .ms-group h3::before {
+.highland-menu .ms-copy { padding-left:4%; min-width:0 }
+.highland-menu .ms-copy .eyebrow { color:#ffe3ac; letter-spacing:.15em; flex-wrap:wrap; gap:7px 12px; margin-bottom:14px }
+.highland-menu .eyebrow::before { display:none }
+.highland-menu .eyebrow i,:is(.theme-mocsa,.theme-rizdor) .ms-group h3::before {
     display:inline-block; width:7px; height:7px; border-radius:0;
     background:var(--gold); transform:rotate(45deg);
 }
-.hillstay .ms-copy h1 { font-size:clamp(60px,6.6vw,105px); line-height:1.13; letter-spacing:-.025em; font-weight:400 }
-.hillstay-slogan { font:italic 400 clamp(22px,2vw,32px)/1.42 var(--serif); margin:12px 0 0; color:#ffe4b0; text-wrap:balance }
-.hillstay .ms-copy .lead { font-size:clamp(14px,1.1vw,16px); line-height:1.75; color:white; margin:16px 0 22px; max-width:47ch; text-wrap:pretty }
-.hillstay .hero-cta { background:#fff; color:var(--accent); border-radius:1px }
-.hillstay .hero-cta:hover { background:#ffe3ac; filter:none }
-.hillstay .ms-feature {
+.highland-menu .ms-copy h1 { font-size:clamp(60px,6.6vw,105px); line-height:1.13; letter-spacing:-.025em; font-weight:400 }
+.highland-slogan { font:italic 400 clamp(22px,2vw,32px)/1.42 var(--serif); margin:12px 0 0; color:#ffe4b0; text-wrap:balance }
+.highland-menu .ms-copy .lead { font-size:clamp(14px,1.1vw,16px); line-height:1.75; color:white; margin:16px 0 22px; max-width:47ch; text-wrap:pretty }
+.highland-menu .hero-cta { background:#fff; color:var(--accent); border-radius:1px }
+.highland-menu .hero-cta:hover { background:#ffe3ac; filter:none }
+.highland-menu .ms-feature {
     min-height:0; min-width:0; aspect-ratio:1.48; background:#6c2718;
     outline:1px solid var(--gold); outline-offset:6px; width:calc(100% - 14px); justify-self:center;
 }
-.hillstay .ms-feature .featured::after {
+.highland-menu .ms-feature .featured::after {
     content:""; position:absolute; inset:0 auto auto 0; width:84px; height:84px;
     background:linear-gradient(135deg,var(--accent) 0 20%,var(--gold) 20% 23%,var(--accent) 23% 26%,var(--gold) 26% 27%,transparent 27%);
 }
-.hillstay .ms-feature .feature-caption { background:linear-gradient(transparent,rgba(44,12,4,.78) 53%,#280d06ed); padding:80px 6% 24px; gap:5px 8px }
-.hillstay .ms-feature .feature-name { line-height:1.24; text-wrap:balance }
-.hillstay .ms-feature small,.hillstay .feature-arrow { color:#ffdb98 }
-.hillstay .slide-buttons { background:#721315ed; border:1px solid #e9bf7f; top:14px; right:14px }
-.hillstay .slide-buttons button:hover { background:var(--accent) }
-.hillstay button:focus-visible { outline:3px solid #fff; outline-offset:2px }
-.theme-mocsa .ms-group h3 { border-bottom:none; padding-bottom:0; margin:32px 0 20px; gap:14px; line-height:1.24; font-size:clamp(25px,2.2vw,34px) }
-.theme-mocsa .ms-group h3::after { content:""; flex:1; height:1px; background:var(--line) }
-.theme-mocsa .ms-card,.theme-mocsa .ms-size-row,.theme-mocsa .filter-chip,.theme-mocsa .search-box { border-radius:2px }
-.theme-mocsa .ms-card { border-color:var(--line); border-bottom:2px solid var(--gold) }
-.theme-mocsa .ms-card:hover { border-color:var(--gold); box-shadow:0 6px 20px #70321b10 }
-.theme-mocsa .ms-card h4 { color:var(--ink); font-size:clamp(21px,1.65vw,25px) }
-.theme-mocsa .ms-flame { color:var(--gold); font-size:18px }
-.theme-mocsa .ms-size-row,.theme-mocsa .ms-price-row { font-variant-numeric:tabular-nums }
-.theme-mocsa .ms-size-row strong,.theme-mocsa .ms-price-row .price { font-size:16px }
-.theme-mocsa .ms-story { background:var(--soft); border:0; border-top:1px solid var(--gold); text-align:center; padding-block:35px }
-.theme-mocsa .ms-story p { margin:14px auto 20px; max-width:68ch; font-size:15px }
-.theme-mocsa .ms-story h2 { font-size:clamp(27px,2.4vw,38px) }
+.highland-menu .ms-feature .feature-caption { background:linear-gradient(transparent,rgba(44,12,4,.78) 53%,#280d06ed); padding:80px 6% 24px; gap:5px 8px }
+.highland-menu .ms-feature .feature-name { line-height:1.24; text-wrap:balance }
+.highland-menu .ms-feature small,.highland-menu .feature-arrow { color:#ffdb98 }
+.highland-menu .slide-buttons { background:#721315ed; border:1px solid #e9bf7f; top:14px; right:14px }
+.highland-menu .slide-buttons button:hover { background:var(--accent) }
+.highland-menu button:focus-visible { outline:3px solid #fff; outline-offset:2px }
+:is(.theme-mocsa,.theme-rizdor) .ms-group h3 { border-bottom:none; padding-bottom:0; margin:32px 0 20px; gap:14px; line-height:1.24; font-size:clamp(25px,2.2vw,34px) }
+:is(.theme-mocsa,.theme-rizdor) .ms-group h3::after { content:""; flex:1; height:1px; background:var(--line) }
+:is(.theme-mocsa,.theme-rizdor) .ms-card,:is(.theme-mocsa,.theme-rizdor) .ms-size-row,:is(.theme-mocsa,.theme-rizdor) .filter-chip,:is(.theme-mocsa,.theme-rizdor) .search-box { border-radius:2px }
+:is(.theme-mocsa,.theme-rizdor) .ms-card { border-color:var(--line); border-bottom:2px solid var(--gold) }
+:is(.theme-mocsa,.theme-rizdor) .ms-card:hover { border-color:var(--gold); box-shadow:0 6px 20px #70321b10 }
+:is(.theme-mocsa,.theme-rizdor) .ms-card h4 { color:var(--ink); font-size:clamp(21px,1.65vw,25px) }
+:is(.theme-mocsa,.theme-rizdor) .ms-flame { color:var(--gold); font-size:18px }
+:is(.theme-mocsa,.theme-rizdor) .ms-size-row,:is(.theme-mocsa,.theme-rizdor) .ms-price-row { font-variant-numeric:tabular-nums }
+:is(.theme-mocsa,.theme-rizdor) .ms-size-row strong,:is(.theme-mocsa,.theme-rizdor) .ms-price-row .price { font-size:16px }
+:is(.theme-mocsa,.theme-rizdor) .ms-story { background:var(--soft); border:0; border-top:1px solid var(--gold); text-align:center; padding-block:35px }
+:is(.theme-mocsa,.theme-rizdor) .ms-story p { margin:14px auto 20px; max-width:68ch; font-size:15px }
+:is(.theme-mocsa,.theme-rizdor) .ms-story h2 { font-size:clamp(27px,2.4vw,38px) }
 @media(min-width:761px) and (max-width:990px){
-    .hillstay .ms-feature { aspect-ratio:1.04 }
-    .hillstay .ms-copy { padding-left:0 }
-    .hillstay .ms-copy .lead { font-size:14px }
-    .hillstay .ms-banner { gap:3%; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+    .highland-menu .ms-feature { aspect-ratio:1.04 }
+    .highland-menu .ms-copy { padding-left:0 }
+    .highland-menu .ms-copy .lead { font-size:14px }
+    .highland-menu .ms-banner { gap:3%; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
 }
 @media(max-width:760px) {
-    .hillstay .ms-banner { grid-template-columns:minmax(0,1fr); padding:26px 0 46px; gap:30px }
-    .hillstay .ms-copy { padding:0 }
-    .hillstay .ms-copy .eyebrow { letter-spacing:.12em; gap:5px 9px; margin-bottom:7px }
-    .hillstay .ms-copy .lead { margin:10px auto 17px; font-size:14px; line-height:1.6; text-wrap:balance }
-    .hillstay .ms-copy h1 { font-size:clamp(48px,12.6vw,65px) }
-    .hillstay-slogan { font-size:clamp(19px,4.5vw,24px); margin-top:6px }
-    .hillstay .ms-feature { width:min(calc(100% - 14px),460px); aspect-ratio:1.5; min-height:220px }
-    .hillstay .ms-feature .feature-caption { padding:56px 16px 14px; gap:3px 7px }
-    .hillstay .ms-feature .feature-name { font-size:22px }
-    .hillstay .slide-buttons { top:8px; right:8px }
-    .hillstay .feature-arrow { width:32px; height:32px }
-    .hillstay-cover::before { background-size:auto 42%; opacity:.45 }
-    .theme-mocsa .ms-group h3 { margin:23px 0 16px }
+    .highland-menu .ms-banner { grid-template-columns:minmax(0,1fr); padding:26px 0 46px; gap:30px }
+    .highland-menu .ms-copy { padding:0 }
+    .highland-menu .ms-copy .eyebrow { letter-spacing:.12em; gap:5px 9px; margin-bottom:7px }
+    .highland-menu .ms-copy .lead { margin:10px auto 17px; font-size:14px; line-height:1.6; text-wrap:balance }
+    .highland-menu .ms-copy h1 { font-size:clamp(48px,12.6vw,65px) }
+    .highland-slogan { font-size:clamp(19px,4.5vw,24px); margin-top:6px }
+    .highland-menu .ms-feature { width:min(calc(100% - 14px),460px); aspect-ratio:1.5; min-height:220px }
+    .highland-menu .ms-feature .feature-caption { padding:56px 16px 14px; gap:3px 7px }
+    .highland-menu .ms-feature .feature-name { font-size:22px }
+    .highland-menu .slide-buttons { top:8px; right:8px }
+    .highland-menu .feature-arrow { width:32px; height:32px }
+    .highland-cover::before { background-size:auto 42%; opacity:.45 }
+    :is(.theme-mocsa,.theme-rizdor) .ms-group h3 { margin:23px 0 16px }
 }
 @media(max-width:540px) {
-    .hillstay .hillstay-sign { gap:3vw }
-    .hillstay-sign .dn-parent { width:32vw }
-    .hillstay-sign .hillstay-property .property-logo { width:13vw }
-    .hillstay-property > span { font-size:3.45vw; letter-spacing:.1em }
-    .hillstay-property small::before { margin:3px auto }
-    .hillstay .ms-copy .eyebrow { font-size:10px }
+    .highland-menu .highland-sign { gap:3vw }
+    .highland-sign .dn-parent { width:32vw }
+    .highland-sign .highland-property .property-logo { width:13vw }
+    .highland-property > span { font-size:3.45vw; letter-spacing:.1em }
+    .highland-property small::before { margin:3px auto }
+    .highland-menu .ms-copy .eyebrow { font-size:10px }
 }

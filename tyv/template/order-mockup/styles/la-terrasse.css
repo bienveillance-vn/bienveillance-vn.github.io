@@ -1,12 +1,31 @@
-/* La Terrassé dùng chung bố cục Mộc Sa, giữ logo và ảnh của từng món. */
-.hero-rizdor .ms-sign .property-logo {
-    width:100px;
-    height:48px;
-    object-fit:cover;
-    object-position:center 23%;
-    mix-blend-mode:multiply;
-    clip-path:inset(0 0 1% 0);
+/* Ermitage du Riz d’Or · hoa đỏ trên nền vàng, tên theo sơ đồ Bienveillance. */
+.terrasse .highland-property small { letter-spacing:.26em; padding-left:.26em }
+.terrasse .highland-property small::before { display:none }
+.terrasse .highland-property small::after {
+    content:""; display:block; width:25%; height:1px; margin:5px auto 2px; background:var(--gold)
 }
+.terrasse .highland-sign .highland-property .property-logo { width:clamp(54px,5.2vw,78px) }
+.terrasse .highland-cover { background:var(--gold); color:#421a12 }
+.terrasse .highland-cover::before {
+    background-image:url("../assets/la-terrasse/hoang-su-phi.svg");
+    opacity:.62; mask-image:linear-gradient(to top,black 0%,#0009 19%,transparent 52%);
+}
+.terrasse .ms-copy h1 { font-size:clamp(46px,5.4vw,86px); color:#741819; text-wrap:balance }
+.terrasse .ms-copy .eyebrow { color:#611717; letter-spacing:.12em }
+.terrasse .eyebrow i { background:var(--accent) }
+.terrasse .highland-slogan { color:#65181a }
+.terrasse .ms-copy .lead { color:#401c11 }
+.terrasse .hero-cta { background:#8b191b; color:#fff; border-color:#8b191b }
+.terrasse .hero-cta:hover { color:#fff; background:#681114 }
+.terrasse .ms-feature { outline-color:#8b191b; background:#7f261c }
+.terrasse .ms-feature .featured::after { content:none }
+.terrasse .slide-buttons { background:#641718ec }
+.terrasse .ms-feature .feature-caption { background:linear-gradient(transparent,rgba(39,15,5,.82) 56%,#240e04f5) }
+.terrasse .ms-feature .feature-name { font-size:clamp(23px,2.15vw,34px) }
+.terrasse .ms-feature .feature-arrow { color:#ffdb98 }
+.terrasse .ms-feature .feature-arrow,.terrasse .ms-feature .feature-price { flex-shrink:0 }
+.theme-rizdor .ms-story.rd-closing { text-align:left; background:#fdf6e8 }
+.theme-rizdor .rd-closing p { margin:10px 0 16px }
 .rd-hero-photo, .ms-feature .rd-photo, .ms-picture .rd-photo {
     display:block;
     position:absolute;
@@ -21,7 +40,7 @@
     top:12px;
     left:12px;
     color:#fffdf8;
-    background:#102e33e8;
+    background:#84181aed; border-bottom:2px solid var(--gold);
     font-size:12px;
     line-height:1.5;
     padding:5px 10px;
@@ -37,3 +56,26 @@
 }
 .rd-closing img { width:100%; aspect-ratio:2; object-fit:cover }
 .ms-story.rd-closing small { font-size:13px; letter-spacing:normal; text-transform:none; line-height:1.65 }
+@media(max-width:990px) {
+    .terrasse .ms-copy .eyebrow { font-size:11px; gap:6px 9px }
+    .terrasse .ms-feature .feature-name { font-size:23px }
+}
+@media(max-width:760px) {
+    .terrasse .highland-cover::before { background-size:auto 37%; mask-image:none; opacity:.5 }
+    .terrasse .ms-copy h1 { font-size:clamp(38px,10.7vw,58px) }
+    .terrasse .ms-feature { min-height:235px }
+    .terrasse .ms-feature .feature-caption { padding:54px 14px 14px }
+    .terrasse .ms-feature .feature-name { font-size:clamp(19px,5.3vw,23px) }
+    .terrasse .ms-copy .eyebrow { font-size:10px; letter-spacing:.08em; gap:4px 8px }
+    .ms-story.rd-closing { grid-template-columns:minmax(0,1fr); gap:18px }
+    .theme-rizdor .ms-story.rd-closing { text-align:center }
+}
+@media(max-width:540px) {
+    .terrasse .highland-sign .highland-property .property-logo { width:13.5vw }
+    .terrasse .highland-property > span { font-size:3.6vw; letter-spacing:.14em }
+    .terrasse .highland-property small { font-size:.65em; letter-spacing:.2em }
+    .terrasse .highland-property small::after { margin:3px auto 1px }
+}
+/* Giữ mép tờ thực đơn Mộc Sa bên ngoài khung ảnh cao của hộp chi tiết. */
+.theme-rizdor .dialog-photo .menu-crop img { width:max(398cqw,485cqh) }
+.terrasse .slide-buttons button:focus-visible { outline-offset:-4px; outline-width:2px }

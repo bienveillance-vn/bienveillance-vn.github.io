@@ -27,7 +27,9 @@ Các mục nổi bật là lựa chọn ban đầu từ dữ liệu mẫu. Thay 
 
 Ba menu của Đại Nam dùng chữ ký Bienveillance từ sơ đồ thương hiệu, logo ngang nguyên bản ở trang 5 và hoa văn trang 8 của DNTYV Brand Identity. Tiêu đề dùng Lato Medium, nội dung dùng Lato Light. Màu đỏ #B2292D theo RGB của trang 10. Màu nâu #473627 lấy từ ô mẫu vì mã RGB được in trùng với màu đỏ. Ba hình minh họa nét vàng nằm trong assets/dai-nam. Phông Lato 2.015 kèm giấy phép SIL OFL nằm trong assets/fonts.
 
- La Terrassé dùng biểu trưng ruộng bậc thang từ tệp Riz d’Or Golden Terrace Logo.png trong thư mục Logos của Bienveillance và hiển thị tên cơ sở mới bên cạnh. Mộc Sa thuộc Mã Pì Lèng Hillstay. Biểu trưng hình thoi nguyên bản nằm trong assets/moc-sa/logo.svg. Giao diện dùng màu đỏ #B21E21 và vàng #DB9F46 lấy từ biểu trưng, chữ ký Bienveillance và nét vẽ núi Mèo Vạc. Hai bộ ảnh ghép được định vị bằng CSS theo từng món. Không cần tải từ các trang tham chiếu khi mở menu.
+La Terrassé thuộc Ermitage du Riz d’Or. Logo tròn gốc nằm ở assets/la-terrasse/ermitage-du-riz-dor.svg. Phần đầu dùng nền vàng, hoa văn bông lúa và ruộng bậc thang Hoàng Su Phì. La Terrassé dùng ảnh Mộc Sa cho lạp xưởng hấp, ba chỉ rang cháy cạnh, thịt lợn nướng mắc khén, cá chép ruộng chiên giòn và bò nướng tảng. Hai ảnh cuối là minh họa từ cá sông chiên và bò nướng cuốn lá cải. Danh sách đối chiếu TERRASSE_MOCSA_PHOTOS ở scripts/brands.js chỉ thay đổi nguồn ảnh.
+
+ Mộc Sa thuộc Mã Pì Lèng Hillstay. Biểu trưng hình thoi nguyên bản nằm trong assets/moc-sa/logo.svg. Giao diện dùng màu đỏ #B21E21 và vàng #DB9F46 lấy từ biểu trưng, chữ ký Bienveillance và nét vẽ núi Mèo Vạc. Hai bộ ảnh ghép được định vị bằng CSS theo từng món. Không cần tải từ các trang tham chiếu khi mở menu.
 
 ## Cấu trúc và cập nhật
 
