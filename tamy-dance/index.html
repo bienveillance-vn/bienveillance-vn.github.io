@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Tamy Dance • Zero to Hero</title>
+<meta name="theme-color" content="#251664"><link rel="icon" href="assets/title.webp"><link rel="stylesheet" href="ui.css?v=3">
+<!-- 8th Wall Engine. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. See vendor/xr/LICENSE and https://github.com/8thwall/engine/blob/main/LICENSE -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 8q4 4 0 8M19 4q8 8 0 16"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M6 9l6-3 6 3v6l-6 3-6-3z M6 9l6 3 6-3m-6 3v6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
+<div id="bg"></div>
+<main id="app">
+<div id="art" aria-hidden="true">
+ <div class="beam cyan"></div><div class="beam rose"></div>
+ <div class="spot left"></div><div class="spot right"></div>
+ <i class="bass left"></i><i class="bass right"></i>
+ <i class="treble left"></i><i class="treble right"></i>
+</div><canvas id="stage"></canvas><canvas id="world" hidden></canvas>
+<header><button class="round" id="info" aria-label="Cách chơi">?</button>
+<div id="league" hidden><div id="ladder"><b>Zero</b><em>→</em><b>Rookie</b><em>→</em><b>Star</b><em>→</em><b>Hero</b></div><span id="stars" role="img"></span></div>
+<div class="right"><button class="round" id="resetPos" aria-label="Đặt lại Tamy" hidden><svg><use href="#scan"/></svg></button><button class="round" id="audio" aria-label="Bật hoặc tắt nhạc"><svg><use href="#volume"/></svg></button><button id="pauseBtn" class="round" aria-label="Tạm dừng" hidden><svg><use href="#pause"/></svg></button></div></header>
+<section id="home">
+<img id="title" alt="Tamy Dance" src="assets/title.webp">
+<div id="slogan">ZERO <i>✦</i> TO <i>✦</i> HERO</div>
+<div id="start">
+<button id="listen" hidden><svg><use href="#volume"/></svg>Bật nhạc</button><div id="track"><svg><use href="#note"/></svg><select id="songs" aria-label="Chọn nhạc"></select></div>
+<button id="arBtn" class="primary"><svg><use href="#scan"/></svg> Chơi AR</button>
+<button class="secondary" id="demoBtn"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg> Chơi 3D không camera</button>
+</div></section>
+<section id="setup" hidden>
+<div id="guide">Đang mở camera…</div><div id="target"></div>
+<div class="setupFoot"><button class="primary" id="place" disabled>Đặt Tamy ở đây</button>
+<button class="secondary" id="back">Về sân khấu 3D</button></div>
+</section>
+<section id="play" hidden>
+<div id="hud">
+<div class="stat"><b>⚡</b><div class="bar"><div id="fuel"></div></div><span id="pct">100%</span></div>
+<div class="stat" id="brain">✦&nbsp; Trí tuệ <span id="iq">0</span></div>
+<div class="stat" id="pts">★ <span id="score">0</span></div>
+</div>
+<div id="alert" role="status" hidden></div>
+<div id="tray">
+<div id="items">
+<button id="milk" class="item" aria-label="Cho Tamy uống sữa SuSu"><img alt="" src="assets/susu.webp"><span>SuSu</span></button>
+<button id="book" class="item" aria-label="Tặng Sách Thái Y"><i class="book"><img alt="" src="assets/gold.png"></i><span>Sách Thái Y</span></button>
+<button id="dress" class="item" aria-label="Mặc áo dài Đại Nam Thái Y Viện"><i class="dress"><img alt="" src="assets/dainam.png"></i><span>Áo dài</span></button>
+</div>
+<div id="quiz">
+<div id="meta"><span id="number"></span><span id="topic"></span><b id="timer"></b></div>
+<div class="timebar"><div id="clock"></div></div>
+<div id="question" aria-live="polite"></div>
+<div id="choices"></div>
+<div id="explain" aria-live="polite" hidden></div>
+</div>
+</div></section>
+<div id="layer" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
+<h1 id="heading"></h1><div id="copy"></div>
+<button id="yes" class="primary"></button><button id="no" class="secondary">Về màn hình chính</button>
+</article></div>
+<noscript>Bật JavaScript để chơi Tamy Dance.</noscript>
+</main>
+<script src="vendor/three.min.js"></script><script src="data/music.js"></script><script src="data/quiz.js"></script><script src="character.js?v=3"></script><script src="ar.js?v=3"></script><script src="effects.js?v=3"></script><script src="game.js?v=3"></script></body></html>
