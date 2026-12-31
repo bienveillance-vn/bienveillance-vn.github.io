@@ -51,9 +51,37 @@ new ResizeObserver(resize).observe($('app'))
 new ResizeObserver(()=>{if(!ar.active)frameCamera(true)}).observe($('tray'))
 resize()
 const ar=floorAR(T,root,lights,()=>{
- if(state.mode==='replace'){state.mode='run';show('play',true);show('info',true);show('pauseBtn',true);show('resetPos',true);audioOn()}
+ if(state.mode==='replace'){fold(true);state.mode='run';show('play',true);show('info',true);show('pauseBtn',true);show('resetPos',true);audioOn()}
  else startRound()
-},msg=>{home();modal('Chưa mở được AR','<p>'+msg+'</p>','Chơi 3D',startRound,'Để sau',home)})
+},msg=>{home();modal('Chưa mở được AR','<p>'+msg+'</p>','Chơi 3D',startRound,'Để sau',home)},canvas=>capture.draw(canvas,true))
+let resumeMode='run'
+const capture=createCapture({
+ music,playing:()=>state.mode==='run',notify:msg=>notice(msg,3),
+ hold:()=>{resumeMode=state.mode;state.mode='preview';silence()},
+ release:()=>{
+  if(state.mode!=='preview')return
+  state.mode=resumeMode
+  if(state.mode==='run'&&document.hidden)pause()
+  else audioOn()
+ }
+})
+let small=false
+function fold(value){
+ small=value
+ $('tray').classList.toggle('mini',value)
+ $('fold').setAttribute('aria-expanded',String(!value))
+ $('fold').setAttribute('aria-label',value?'Mở rộng Đố vui':'Thu gọn Đố vui')
+ if(!ar.active)frameCamera(true)
+}
+$('fold').onclick=()=>fold(!small)
+function choiceOption(text,value){
+ const option=document.createElement('option')
+ option.textContent=text;option.value=String(value);return option
+}
+$('quick').onchange=()=>{
+ const index=Number($('quick').value)
+ if(index>=2&&index<=5)answer(index)
+}
 let soundRequest=0
 function silence(){
  soundRequest++;intro.pause();music.pause()
@@ -92,15 +120,17 @@ function modal(title,content,yes,act,no,cancel){
  $('yes').focus({preventScroll:true})
 }
 function pause(info=false){
- if(['loading','replace','done','pause'].includes(state.mode))return
+ if(['loading','replace','done','pause','preview'].includes(state.mode))return
+ capture.interrupt()
  let before=state.mode;state.mode='pause';silence()
- let summary=info?'<p>Trả lời đúng <b>6 trong 8 câu</b> để đi từ Zero → Rookie → Star → Hero. Các mốc lần lượt là 0, 2, 4 và 6 giọt. Mỗi câu đúng thêm một giọt và gọi khiên Bienveillance. Hai giọt cuối là thưởng. Đọc câu hỏi trước, sau đó chọn một trong 4 đáp án.</p><p><b>SuSu</b> giúp Tamy nhảy khỏe. Bấm liên tục để gọi các bạn SuSu. Điểm sữa được cộng tối đa một lần mỗi 6 giây. Khi hết sức, Tamy đứng thở cho tới khi được uống sữa.</p><p><b>Sách Thái Y</b> và <b>áo dài Đại Nam Thái Y Viện</b> tăng trí tuệ, giúp mắt sáng và bay lên. Áo dài tự ẩn sau 12 giây. Mỗi 2 điểm trí tuệ thêm 1 giây trả lời, tối đa 3 giây.</p><p>Trong AR, đứng yên ở nơi thoáng và đặt vòng tròn trên mặt đất cạnh chân tượng. Nút khung ngắm giúp đặt lại.</p><small>8th Wall Engine by Niantic Spatial. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Xem giấy phép và điều khoản miễn trừ bảo hành. <a href="vendor/xr/LICENSE" target="_blank">Giấy phép</a> · <a href="README.md" target="_blank">Nguồn</a></small>':'<p style="text-align:center">Câu '+(state.index+1)+' / 8 · '+state.points+' điểm</p>'
+ let summary=info?'<p>Trả lời đúng <b>6 trong 8 câu</b> để đi từ Zero → Rookie → Star → Hero. Các mốc lần lượt là 0, 2, 4 và 6 giọt. Mỗi câu đúng thêm một giọt và gọi khiên Bienveillance. Hai giọt cuối là thưởng. Đọc câu hỏi trước, sau đó chọn một trong 4 đáp án.</p><p><b>SuSu</b> giúp Tamy nhảy khỏe. Bấm liên tục để gọi các bạn SuSu. Điểm sữa được cộng tối đa một lần mỗi 6 giây. Khi hết sức, Tamy đứng thở cho tới khi được uống sữa.</p><p><b>Sách Thái Y</b> và <b>áo dài Đại Nam Thái Y Viện</b> tăng trí tuệ, giúp mắt sáng và bay lên. Áo dài tự ẩn sau 12 giây. Mỗi 2 điểm trí tuệ thêm 1 giây trả lời, tối đa 3 giây.</p><p>Trong AR, quét mặt sàn rồi chạm vòng xanh để đặt Tamy. Dùng nút khung ngắm để đặt lại.</p><p>Chạm biểu tượng camera để chụp. Giữ để quay tối đa 30 giây, thả tay để dừng. Dùng mũi tên ở khung câu hỏi để thu gọn hoặc mở rộng mà vẫn giữ thời gian và đáp án.</p><small>8th Wall Engine by Niantic Spatial. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Xem giấy phép và điều khoản miễn trừ bảo hành. <a href="vendor/xr/LICENSE" target="_blank">Giấy phép</a> · <a href="README.md" target="_blank">Nguồn</a></small>':'<p style="text-align:center">Câu '+(state.index+1)+' / 8 · '+state.points+' điểm</p>'
  modal(info?'Cách chơi':'Nghỉ một nhịp',summary,before==='home'?'Đã hiểu':'Tiếp tục',()=>{state.mode=before;audioOn()},null,before==='run'?home:null)
 }
 $('info').onclick=()=>pause(true);$('pauseBtn').onclick=()=>pause()
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(state.mode==='run')pause();silence()}else if(state.mode==='home')audioOn()})
 window.addEventListener('pagehide',()=>{if(ar.active)home();silence()})
 function home(){
+ capture.reset()
  ar.stop();scene.add(root);root.position.set(0,0,0);root.rotation.y=0;root.scale.setScalar(1)
  state.mode='home';document.body.classList.remove('playing')
  silence();music.currentTime=0;effects.clear()
@@ -113,7 +143,7 @@ $('arBtn').onclick=()=>{
  silence();music.load();ar.start()
 }
 $('back').onclick=home
-$('resetPos').onclick=()=>{if(state.mode!=='run')return
+$('resetPos').onclick=()=>{if(state.mode!=='run'||capture.busy)return
  state.mode='replace';show('info',false);silence();show('play',false);show('pauseBtn',false);show('resetPos',false);ar.reset()
 }
 $('demoBtn').onclick=()=>startRound()
@@ -121,12 +151,13 @@ function shuffled(arr){
  let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
 }
 function startRound(){
+ capture.reset();fold(ar.active)
  effects.clear();silence()
  let hist=shuffled(QUIZ.filter(q=>q[0]==='Tân Mỹ')),fun=shuffled(QUIZ.filter(q=>q[0]!=='Tân Mỹ'))
  let deck=Array.from({length:8},(_,i)=>i%2===0?hist[(i/2)%hist.length]:fun[Math.floor(i/2)%fun.length])
  Object.assign(state,{mode:'run',elapsed:0,energy:82,iq:0,points:0,correct:0,streak:0,index:0,deck,drinkUntil:0,flyUntil:0,dressed:false,dressUntil:0,bookUntil:0,milkPointsAt:0,cd:{milk:0,book:0,dress:0},noticeUntil:0})
  document.body.classList.add('playing');show('home',false);show('play',true);show('league',true);show('resetPos',ar.active);show('pauseBtn',true);show('info',true)
- music.currentTime=0;audioOn();ask();hud();resize()
+ music.currentTime=0;audioOn();ask();hud();resize();notice('Chạm máy ảnh để chụp • Giữ để quay 30 giây',3.2)
 }
 function notice(msg,n=1.85){$('alert').textContent=msg;state.noticeUntil=state.elapsed+n;show('alert',true)}
 // Restart a lift from the same height if two rewards arrive together.
@@ -172,14 +203,18 @@ function hud(gain=false){
 function ask(){
  let q=state.deck[state.index];state.phase='read';state.end=state.elapsed+2.15
  $('number').textContent='Câu '+(state.index+1)+' / 8';$('topic').textContent=q[0]
+ $('quick').dataset.result='';$('quick').replaceChildren(choiceOption('Đang đọc câu hỏi…',''));$('quick').disabled=true
  $('question').textContent=q[1];$('choices').replaceChildren();show('explain',false)
  $('timer').textContent='Đọc đề';$('clock').style.transform='scaleX(1)';$('clock').style.background='#bf9fff'
 }
 function reveal(){
  let q=state.deck[state.index];state.phase='answer';state.limit=12+Math.min(3,Math.floor(state.iq/2));state.end=state.elapsed+state.limit
+ const placeholder=choiceOption('Chọn đáp án…','');placeholder.disabled=true
+ $('quick').replaceChildren(placeholder);$('quick').disabled=false
  shuffled([2,3,4,5]).forEach((a,i)=>{
   let btn=document.createElement('button'),tag=document.createElement('b');tag.textContent='ABCD'[i]
   btn.append(tag,document.createTextNode(q[a]));btn.className='answer';btn.dataset.key=a
+  $('quick').append(choiceOption('ABCD'[i]+' · '+q[a],a))
   btn.onclick=()=>answer(a);$('choices').append(btn)
  })
 }
@@ -189,12 +224,18 @@ function answer(a){
  state.streak=good?state.streak+1:0
  let add=good?100+Math.ceil(state.end-state.elapsed)*4+10*(state.streak-1):0
  if(good){state.correct++;state.points+=add;hud(true);effects.shield(state.elapsed);if(state.correct===6){takeOff();notice('Hero!  ✦  Tamy cất cánh!',2.7)}}
+ const opts=Array.from($('quick').children)
+ const correct=opts.find(o=>+o.value===2)
+ $('quick').disabled=true
+ $('quick').replaceChildren(choiceOption((good?'✓ Đúng · ':'Đáp án · ')+correct.textContent,2))
+ $('quick').dataset.result=good?'yes':'no'
  for(let btn of $('choices').children){btn.disabled=true;if(+btn.dataset.key===2)btn.classList.add('good');else if(+btn.dataset.key===a)btn.classList.add('bad')}
  $('timer').textContent=good?'+'+add:a?'Chưa đúng':'Hết giờ'
  $('explain').textContent=state.deck[state.index][6];show('explain',true)
  state.end=state.elapsed+3.05
 }
 function finish(){
+ capture.interrupt()
  state.mode='done';music.pause()
  let best=state.points
  try{best=Math.max(best,+localStorage.getItem('tamy-v1')||0);localStorage.setItem('tamy-v1',best)}catch{}
@@ -232,13 +273,13 @@ function step(dt){
 function frame(ms){
  requestAnimationFrame(frame)
  let dt=last?Math.min(1,(ms-last)/1000):0;last=ms
- if(state.mode==='pause'||state.mode==='done'||state.mode==='replace'||state.mode==='loading')return
+ if(state.mode==='preview'||state.mode==='pause'||state.mode==='done'||state.mode==='replace'||state.mode==='loading')return
  let run=state.mode==='run'
  if(run)step(dt)
  clock+=dt
  const sip=run?Math.max(0,(state.drinkUntil-state.elapsed)/1.38):0,fly=run?Math.max(0,1-(state.flyUntil-state.elapsed)/3.1):0
  tamy.update(clock,Math.min(.18,dt),TRACKS[songs.selectedIndex].bpm,run?state.energy:80,sip,fly>=1?0:fly,run&&state.dressed,run&&state.correct>=6,!run,run&&state.bookUntil>state.elapsed)
  if(run)effects.update(state.elapsed,ar.active?ar.camera:camera)
- if(!ar.active){frameCamera();renderer.render(scene,camera)}
+ if(!ar.active){frameCamera();renderer.render(scene,camera);if(run)capture.draw($('stage'),false)}
 }
 requestAnimationFrame(frame)

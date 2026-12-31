@@ -1,5 +1,5 @@
 // 8th Wall World Tracking. The root is anchored in world space, never parented to the camera.
-function floorAR(T,root,lights,placed,failed){
+function floorAR(T,root,lights,placed,failed,afterRender){
  const $=id=>document.getElementById(id),canvas=$('world')
  let session=0,waiting=false,rendererReady=false,point=null,camera,loaded,attached=false,timeout,tracking=false,current=false
  const guide=msg=>{if($('guide').textContent!==msg)$('guide').textContent=msg}
@@ -16,35 +16,62 @@ function floorAR(T,root,lights,placed,failed){
  }
  function resize(){if(!current)return;let d=Math.min(devicePixelRatio,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d)}
  window.addEventListener('resize',resize)
+ // XR8 keeps a single world floor at Y=0 as it refines its camera pose.
+ // A feature on a nearby object must never become Tamy's vertical origin.
+ const floor=new T.Plane(new T.Vector3(0,1,0),0),ray=new T.Raycaster()
+ const aim=new T.Vector2(),floorPos=new T.Vector3()
+ let stableSince=null,lastEstimate=null,lastFrame=0
+ function clearAim(){
+  point=null;stableSince=null;lastEstimate=null
+  $('target').classList.remove('ok');$('place').disabled=true
+ }
  function locate(){
   if(!waiting||!rendererReady)return
-  let target=$('target').getBoundingClientRect(),x=(target.x+target.width/2)/innerWidth,y=(target.y+target.height/2)/innerHeight
-  let result
-  if(tracking){
-   const ray=new T.Raycaster()
-   camera.updateMatrixWorld();camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
-   ray.setFromCamera(new T.Vector2(x*2-1,1-y*2),camera)
-   let hits=[];try{hits=XR8.XrController.hitTest(x,y,['FEATURE_POINT'])||[]}catch{}
-   let hit=hits.find(h=>h.position&&h.position.y<camera.position.y-.16&&h.distance<14)
-   // A measured point near the ground takes priority over the initial horizontal plane.
-   if(hit&&ray.ray.direction.y<-.1)result=new T.Vector3().copy(hit.position)
-   else if(ray.ray.direction.y<-.18)result=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())
+  const now=performance.now()
+  if(!tracking){
+   clearAim();guide('Quét chậm mặt sàn đủ sáng, có nhiều chi tiết.');return
   }
-  point=result||null
+  const target=$('target').getBoundingClientRect()
+  const x=(target.x+target.width/2)/innerWidth,y=(target.y+target.height/2)/innerHeight
+  camera.updateMatrixWorld()
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+  ray.setFromCamera(aim.set(x*2-1,1-y*2),camera)
+  if(camera.position.y<=.04||ray.ray.direction.y>-.18||!ray.ray.intersectPlane(floor,floorPos)||camera.position.distanceTo(floorPos)>12){
+   clearAim();guide('Hướng vòng ngắm xuống khoảng sàn trống trước mặt.');return
+  }
+  const d=camera.position.distanceTo(floorPos)
+  let hits=[]
+  try{hits=XR8.XrController.hitTest(x,y,['DETECTED_SURFACE','ESTIMATED_SURFACE','FEATURE_POINT'])||[]}catch{}
+  // Prefer a matching surface. XR8 builds that surface from tracking points;
+  // when only sparse features are exposed use the tracked ground at the reticle.
+  const surface=hits.find(h=>['DETECTED_SURFACE','ESTIMATED_SURFACE'].includes(h.type)&&
+   h.position&&floorPos.distanceTo(h.position)<d*.035&&Math.abs(h.position.y)<d*.02)
+  if(surface)floorPos.set(surface.position.x,0,surface.position.z)
+  if(!lastEstimate||lastEstimate.distanceTo(floorPos)>d*.046||now-lastFrame>420){
+   stableSince=now;lastEstimate=floorPos.clone()
+  }
+  lastFrame=now
+  point=now-stableSince>=280?floorPos.clone():null
   $('target').classList.toggle('ok',!!point);$('place').disabled=!point
-  guide(point?'Đưa vòng xanh tới chân tượng rồi nhấn Đặt Tamy.':'Hướng máy xuống nền có hoa văn. Di chuyển nhẹ sang hai bên.')
+  guide(point?'Chạm vòng xanh để đặt Tamy trên sàn.':'Giữ máy ổn định một chút…')
  }
  function place(){
-  if(!point||!waiting)return
+  if(!waiting||!tracking||!point||performance.now()-lastFrame>420)return
   waiting=false;root.position.copy(point)
   root.rotation.y=Math.atan2(camera.position.x-point.x,camera.position.z-point.z)
-  const d=camera.position.distanceTo(point)
-  root.scale.setScalar(Math.min(.5,d*.102/Math.max(1,camera.projectionMatrix.elements[5])))
+  // Size from the visible vertical span, leaving space for a full jump.
+  const view=point.clone().applyMatrix4(camera.matrixWorldInverse)
+  const depth=-view.z,fy=Math.max(.3,camera.projectionMatrix.elements[5])
+  const topMargin=Math.min(.34,110/innerHeight)
+  const foot=($('target').getBoundingClientRect().y+16)/innerHeight
+  const available=Math.max(.12,foot-topMargin)
+  const height=depth*2*available/fy
+  root.scale.setScalar(Math.min(.5,height/(7.55+Math.abs(ray.ray.direction.y)*height*7.55/depth)))
   root.visible=true;$('setup').hidden=true;placed()
  }
  function reset(){
-  waiting=true;root.visible=false;point=null;$('place').disabled=true;$('target').classList.remove('ok');$('setup').hidden=false
-  guide('Đưa vòng tròn tới mặt đất cạnh chân tượng.')
+  waiting=true;root.visible=false;clearAim();$('setup').hidden=false
+  guide('Hướng camera xuống sàn và di chuyển nhẹ sang hai bên.')
  }
  function stop(){
   session++;current=rendererReady=waiting=tracking=false;clearTimeout(timeout)
@@ -77,7 +104,8 @@ function floorAR(T,root,lights,placed,failed){
       else if(processCpuResult?.reality?.position)tracking=true
       locate()
      },
-     listeners:[{event:'reality.trackingstatus',process:e=>{tracking=e.detail.status==='NORMAL'}}],
+     onRender:()=>{if(current&&rendererReady&&!waiting)afterRender?.(canvas)},
+     listeners:[{event:'reality.trackingstatus',process:e=>{tracking=e.detail.status==='NORMAL';if(!tracking&&waiting)clearAim()}}],
      onCameraStatusChange:({status})=>{if(status==='failed')error('Camera chưa được cấp quyền hoặc đang bận.')},
      onException:err=>{console.warn('AR',err?.error?.message||err?.message||err);error('Thiết bị chưa chạy được AR. Hãy thử trên điện thoại có camera sau và cảm biến chuyển động.')}
     }]);start.installed=true

@@ -1,6 +1,6 @@
 # Tamy Dance • Zero to Hero
 
-Game nhảy 3D kết hợp đố vui cho điện thoại. Bản 3 có nhạc nền màn hình chính, một bài nhảy không lời, 24 câu hỏi và hai chế độ chơi. Mã nguồn, đồ họa, nhạc, phông chữ, Three.js và 8th Wall đều nằm trong thư mục này. Game không cần máy chủ ứng dụng, cơ sở dữ liệu, khóa API hay bước build.
+Game nhảy 3D kết hợp đố vui cho điện thoại. Bản 4 có nhạc nền màn hình chính, một bài nhảy không lời, 24 câu hỏi và hai chế độ chơi. Mã nguồn, đồ họa, nhạc, phông chữ, Three.js và 8th Wall đều nằm trong thư mục này. Game không cần máy chủ ứng dụng, cơ sở dữ liệu, khóa API hay bước build.
 
 ## Đưa lên GitHub Pages
 
@@ -11,11 +11,17 @@ Game nhảy 3D kết hợp đố vui cho điện thoại. Bản 3 có nhạc n�
 
 [Hướng dẫn GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## Đặt nhân vật tại chân tượng
+## Đặt Tamy trên sàn
 
-Chọn Chơi AR. Cấp quyền camera và cảm biến chuyển động khi được hỏi. Đứng ở vị trí an toàn, cách chân tượng vài bước. Hướng máy xuống nền có chi tiết, đủ sáng. Di chuyển máy nhẹ sang hai bên để 8th Wall khởi tạo theo dõi. Đưa vòng tròn tới khoảng đất trống ngay trước tượng. Khi vòng xanh, chạm vào vòng hoặc nút Đặt Tamy ở đây. Nhấn nút khung ngắm để đặt lại nếu trôi điểm neo. Đồng hồ tạm dừng trong lúc đặt lại.
+Chọn Chơi AR rồi cấp quyền camera và cảm biến nếu được hỏi. Quét chậm mặt sàn có chi tiết và đủ sáng. Khi vòng ngắm ổn định và chuyển xanh, chạm vào vòng hoặc nút Đặt Tamy trên sàn. Nút khung ngắm cho phép quét và đặt lại trong cùng lượt. Câu hỏi tạm dừng khi đặt lại.
 
-Game dùng điểm đặc trưng trong không gian từ 8th Wall và giao điểm tia nhìn với mặt phẳng nền ước tính khi chưa có điểm gần đó. Người chơi chọn vị trí. Game không nhận diện tượng, không tự xác định vị trí bằng GPS, không giữ điểm neo sau khi tải lại trang và không mô phỏng việc tượng thật che khuất nhân vật. Chế độ Chơi 3D dùng cùng luật chơi và không xin quyền camera.
+8th Wall World Tracking cập nhật một mặt sàn ngang Y = 0. Điểm đặt ở giao của tia qua tâm vòng ngắm và sàn đang theo dõi. Khi có kết quả bề mặt tương ứng từ hitTest, game dùng tọa độ ngang của kết quả đó. Điểm đơn lẻ trên vật thể không quyết định độ cao. Đây là ước tính từ camera, có thể trôi trên sàn phản chiếu hoặc trơn ít chi tiết. Không cần GPS hoặc mốc ngoài. Tamy giữ vị trí trong thế giới AR nên hãy hướng điện thoại về vị trí đã đặt.
+
+## Camera và khung câu hỏi
+
+- Chạm nút máy ảnh để chụp JPEG. Giữ khoảng 0,42 giây để bắt đầu quay và thả tay để dừng. Tối đa 30 giây, có đồng hồ đếm ngược. Chỉ quay khi trình duyệt hỗ trợ MediaRecorder và captureStream. Tệp MP4 hoặc WebM tùy thiết bị. Có thể không có tiếng khi trình duyệt không hỗ trợ lấy nhạc từ trình phát.
+- Ảnh và video gồm khung hình AR hoặc sân khấu 3D với Tamy, không kèm giao diện trò chơi. Không yêu cầu micro. Tệp nằm tạm trong bộ nhớ và không được tải lên máy chủ. Trong phần xem lại, chọn Tải xuống hoặc Chia sẻ nếu được hỗ trợ trước khi bấm Tiếp tục. Đóng phần xem lại sẽ bỏ bản tạm.
+- AR mở ở dạng thu gọn. Chạm mũi tên cạnh số câu để đổi giữa danh sách lựa chọn và bốn nút đáp án. Thứ tự A–D và đồng hồ được giữ nguyên. Mở rộng để xem thêm lời giải.
 
 ## Một lượt chơi
 
@@ -51,6 +57,7 @@ Sửa data/quiz.js bằng trình soạn thảo UTF-8. Mỗi dòng gồm chủ đ
 - index.html và ui.css quản lý bố cục, nút và màn hình chơi.
 - character.js dựng hình học Tamy bằng Three.js, điều khiển nhảy, thở, uống, mặc áo dài, bay và ánh mắt.
 - effects.js tạo nhân vật SuSu, bong bóng và khiên neon bằng Three.js.
+- capture.js quản lý chụp, quay, xem lại và lưu tệp.
 - ar.js nạp 8th Wall theo yêu cầu, xử lý camera và vị trí đặt.
 - game.js xử lý luật chơi, thời gian, nhạc, xếp hạng và điểm.
 - assets/ gồm ảnh sản phẩm, huy hiệu, tựa game, nền sân khấu, nhạc và chữ. vendor/ gồm các thư viện và giấy phép.
@@ -73,4 +80,4 @@ Sửa data/quiz.js bằng trình soạn thảo UTF-8. Mỗi dòng gồm chủ đ
 
 ## Kiểm tra tại địa điểm
 
-Thử ở vị trí thật bằng ít nhất một máy Android và một iPhone. Kiểm tra cho phép và từ chối camera, đặt sát chân tượng, nhích máy ngang để quan sát độ trôi, đặt lại, bật nhạc, hết năng lượng, cả ba vật phẩm, đồng hồ, chơi lại và thoát AR. Ưu tiên bề mặt khô, đủ sáng, ít phản chiếu. Nếu theo dõi kém, trở về màn hình đầu và chọn Chơi 3D.
+Thử ở vị trí thật bằng ít nhất một máy Android và một iPhone. Kiểm tra cho phép và từ chối camera, đặt trên mặt sàn, nhích máy ngang để quan sát độ trôi, đặt lại, bật nhạc, hết năng lượng, cả ba vật phẩm, đồng hồ, chơi lại và thoát AR. Ưu tiên bề mặt khô, đủ sáng, ít phản chiếu. Nếu theo dõi kém, trở về màn hình đầu và chọn Chơi 3D.
